@@ -107,8 +107,6 @@
             grid-template-columns: repeat(3, minmax(0, 1fr));
         }
     }
-    /* Settings: "Also today" without the section names or without the small pictures (the editor's list too). */
-
     /* ---- The long read: the brand colour carries it, the picture beside the words ---- */
     .region-long-read {
         position: relative;
@@ -129,6 +127,7 @@
         font-size: 0.78rem;
         line-height: 1.2;
         font-weight: 700;
+        font-stretch: 100%;
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: rgb(255 255 255 / 0.8);
@@ -139,6 +138,8 @@
     .region-long-read .card {
         display: flex;
         flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 0;
     }
     .region-long-read .card > div:last-child {
         padding: 1rem 1.75rem 1.75rem;
@@ -164,9 +165,11 @@
         font-size: 1.125rem;
         color: rgb(255 255 255 / 0.85);
     }
-    .region-long-read .meta,
-    .region-long-read .meta a {
+    .region-long-read .meta {
         margin-top: 1rem;
+    }
+    .region-long-read .meta,
+    .region-long-read .meta :is(a, span) {
         color: rgb(255 255 255 / 0.75);
     }
     /* The headline remains the link for the whole feature. */

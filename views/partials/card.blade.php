@@ -8,6 +8,7 @@
       $context    the image context from the manifest, 'card' by default
       $priority   true for the page's one most important image
       $kicker     false to leave the kicker out
+      $showMinutes  true to add the reading time, while the site shows it
       $snippetHtml  a search result's snippet, shown in place of the standfirst
       $featuredPrompt  a decorative action label shown by the Long read region
 
@@ -37,7 +38,7 @@
         @elseif ($item->standfirst !== null && $item->standfirst !== '')
             <p class="deck card-deck">{{ $item->standfirst }}</p>
         @endif
-        <p class="meta mt-2">@include('theme::partials.byline', ['authors' => $item->authors, 'publishedText' => $item->publishedText, 'published' => $item->published])</p>
+        <p class="meta mt-2">@include('theme::partials.byline', ['authors' => $item->authors, 'publishedText' => $item->publishedText, 'published' => $item->published, 'readingMinutes' => ($showMinutes ?? false) && ($themeSettings['show_reading_time'] ?? true) ? ($item->readingMinutes ?? null) : null])</p>
         @if ($featuredPrompt ?? false)
             <span class="featured-story-prompt btn btn-white" aria-hidden="true">{{ __('Read the story') }} @include('theme::icons.arrow-right')</span>
         @endif

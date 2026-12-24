@@ -61,7 +61,7 @@
     <div class="article-cols">
         <article class="article-main pt-7 pb-6">
             @if ($hasCrumbs)
-                @include('theme::partials.breadcrumbs', ['crumbs' => $page->breadcrumbs])
+                @include('theme::partials.breadcrumbs', ['crumbs' => $page->breadcrumbs, 'above' => true])
             @endif
 
             <header class="{{ $hasCrumbs ? 'mt-5' : '' }}">

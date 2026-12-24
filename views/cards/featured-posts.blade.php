@@ -22,7 +22,7 @@
         <ul class="fp-list">
             @foreach ($items as $item)
                 <li class="fp-item">
-                    @include('theme::partials.card', ['item' => $item, 'context' => 'thumb', 'level' => $level, 'featuredPrompt' => true])
+                    @include('theme::partials.card', ['item' => $item, 'context' => 'thumb', 'level' => $level, 'featuredPrompt' => true, 'showMinutes' => true])
                 </li>
             @endforeach
         </ul>

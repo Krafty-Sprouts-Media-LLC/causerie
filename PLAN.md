@@ -1,6 +1,6 @@
 # Causerie: the plan
 
-**Status: approved by the owner on 24/12/2026 and being built.** Steps 1 to 4 below are done; step 5 is next.
+**Status: approved by the owner on 24/12/2026 and being built.** Steps 1 to 5 below are done; the release waits for the owner.
 
 Causerie is the Fable design as a theme of its own, without skins. It is a new theme in its own folder and repository; Egberipiribo is left as it is.
 
@@ -60,16 +60,21 @@ The older `workshop/Demo/fable` set stays as it was, for reference: it also hold
 2. Cut the settings to 26. **Done.**
 3. Top bar, language button and the language fixes. **Done.**
 4. Replace the script library with a small script (24.9 KB to 1.4 KB), and read an article's headings and blocks from Teme. **Done.**
-5. Check on a site that really has two languages, and compare each page with its page in the prototype. Next.
+5. Check on a site with two real languages, English and Spanish, and compare each page with its page in the prototype. **Done.**
 6. The owner's yes, then the 0.2.0 release.
 
 Strata becomes its own theme later, under its own name, from Egberipiribo's `codex/strata` branch.
 
 ## Differences from the prototype
 
-- No counts beside the sections, no sorting, and no "Most read" on the "page not found" page: Teme gives a theme none of them.
-- A writer's role and facts are left out for the same reason. A writer without a picture gets their initials.
-- An article's trail ends with its own title, as Teme writes it; the prototype's ends at the topic.
+- **No counts beside the sections in the rail.** A menu has none.
+- **"Quick reads" is not an order Teme offers.** The order buttons show the ones the site allows under Settings › Reading, *Sorting on lists*, and nothing when there is one.
+- **Search chips are kinds of content,** such as Posts and Pages, not sections. Teme counts matches by kind.
+- **"Page not found" shows the latest stories,** or the ones an editor picks. The prototype shows the most read, which Teme does not give that page.
+- **A writer’s "With Causerie since" and "Training"** have no place in a Teme profile. Role, what they cover, links and the count do.
+- **The front page counts the stories on that page,** not on the site.
+- **Search, “page not found” and writers’ pages have no language button.** Teme gives those pages no other versions.
+- **Dates are dates,** not "2 days ago", which a kept page would get wrong.
 
 ## Done when
 
@@ -80,4 +85,5 @@ Strata becomes its own theme later, under its own name, from Egberipiribo's `cod
 
 ## Open
 
+- **On a page in a second language, the trail’s first step goes to the default language’s home.** It is a bug in Teme (FINDINGS.md), so it waits for Teme’s fix.
 - **Words in Arabic.** Pages turn round for Arabic, but the theme's own words show in English there: neither Teme nor the theme has them in Arabic yet. A native speaker should write or check them.

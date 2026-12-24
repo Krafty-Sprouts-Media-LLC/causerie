@@ -12,3 +12,5 @@ The first version under the name Causerie. The design was the Fable skin of Egbe
 - **26 settings instead of 128.** Whole blocks can be switched off; parts of blocks can't.
 - **Much less script:** 1.4 KB, down from 24.9 KB, and every menu works without it.
 - Sister sites are in the top bar and no longer in the footer.
+- **More of what Teme knows:** how many stories a section has, a writer’s picture, role, subjects and links, the reading time beside a date, the orders a site offers, and the latest stories on "page not found".
+- On phones the long read’s picture fills its width.

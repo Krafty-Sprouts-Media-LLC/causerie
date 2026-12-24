@@ -21,9 +21,9 @@
 @extends('theme::layouts.base')
 
 @php
-    $showLayoutToggle = (bool) ($themeSettings['show_layout_toggle'] ?? true);
     $showTopStories = (bool) ($themeSettings['home_top_stories'] ?? true);
     $showCover = (bool) ($themeSettings['home_cover'] ?? true);
+    $minutes = fn (object $item): ?int => ($themeSettings['show_reading_time'] ?? true) ? ($item->readingMinutes ?? null) : null;
     $showAlsoToday = (bool) ($themeSettings['home_also_today'] ?? true);
 
     $title = $isFront ? __('Today on :site', ['site' => $site->name]) : ($page->feed->subject?->title ?? __('Latest stories'));
@@ -126,7 +126,7 @@
                 @if ($lead->standfirst !== null && $lead->standfirst !== '')
                     <p class="deck text-[1.125rem] mt-3.5 max-w-[38rem]">{{ $lead->standfirst }}</p>
                 @endif
-                <p class="meta mt-3.5">@include('theme::partials.byline', ['authors' => $lead->authors, 'publishedText' => $lead->publishedText, 'published' => $lead->published])</p>
+                <p class="meta mt-3.5">@include('theme::partials.byline', ['authors' => $lead->authors, 'publishedText' => $lead->publishedText, 'published' => $lead->published, 'readingMinutes' => $minutes($lead)])</p>
             </div>
         </article>
     @endif
@@ -145,7 +145,7 @@
                                 <p class="kicker">{{ $item->kicker->name }}</p>
                             @endif
                             <h2 class="hed hed-sm mt-1.5"><a href="{{ $item->url }}">{{ $item->title }}</a></h2>
-                            <p class="meta mt-2">@include('theme::partials.byline', ['authors' => $item->authors, 'publishedText' => $item->publishedText, 'published' => $item->published])</p>
+                            <p class="meta mt-2">@include('theme::partials.byline', ['authors' => $item->authors, 'publishedText' => $item->publishedText, 'published' => $item->published, 'readingMinutes' => $minutes($item)])</p>
                         </div>
                         @if ($thumb)
                             <div class="media aspect-square"><x-teme::image :id="$item->image->id" context="square" :decorative="true" /></div>
@@ -172,12 +172,7 @@
         <section class="pt-12 pb-4" aria-labelledby="grid-title" data-layout>
             <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-ink pt-5">
                 <h2 id="grid-title" class="hed hed-lg">{{ __('More to explore') }}</h2>
-                @if ($showLayoutToggle)
-                    <div class="seg hidden sm:inline-flex" role="group" aria-label="{{ __('Layout') }}" data-needs-js>
-                        <button type="button" aria-pressed="true" data-view="grid" aria-label="{{ __('Grid layout') }}">@include('theme::icons.squares-four', ['class' => 'text-base'])</button>
-                        <button type="button" aria-pressed="false" data-view="list" aria-label="{{ __('List layout') }}">@include('theme::icons.rows', ['class' => 'text-base'])</button>
-                    </div>
-                @endif
+                @include('theme::partials.listing-tools', ['sorts' => $page->feed->sorts ?? null, 'layouts' => true])
             </div>
 
             <div class="home-feed feed mt-7" data-feed>

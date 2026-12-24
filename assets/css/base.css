@@ -404,7 +404,7 @@
         border-radius: 999px;
         background: var(--color-surface);
     }
-    .seg button {
+    .seg :is(button, a) {
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
@@ -418,10 +418,10 @@
             background-color 0.15s ease,
             color 0.15s ease;
     }
-    .seg button:hover {
+    .seg :is(button, a):hover {
         color: var(--color-ink);
     }
-    .seg button[aria-pressed='true'] {
+    .seg :is([aria-pressed='true'], [aria-current]) {
         background: #fff;
         color: var(--color-ink);
         box-shadow: 0 1px 2px rgb(18 19 23 / 0.14);
@@ -705,9 +705,6 @@
     /* A region's own markup, restyled for the footer's dark ground. */
     .newsletter-slot a {
         color: inherit;
-    }
-    .causerie-404-pattern:not(:has(.pattern-band)) {
-        display: none;
     }
     .newsletter-slot :where(form) {
         display: flex;

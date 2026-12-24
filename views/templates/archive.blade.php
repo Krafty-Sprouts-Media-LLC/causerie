@@ -7,8 +7,6 @@
     Takes $page, a ListingView: ->subject (kind, title, description, image, taxonomy, parent, children), ->items,
     ->pagination, ->breadcrumbs. The lead story is the first item of page 1 only; later pages are the grid alone.
 
-    Left out because Teme cannot give it: the story count (only this page's items are known, never the total), the
-    sort control (a listing has one order, newest first) and "show more" (real pagination replaces it).
 
     @package causerie
     @since   0.2.0
@@ -37,8 +35,14 @@
         @include('theme::partials.breadcrumbs', ['crumbs' => $crumbs])
         <div class="mt-4 grid gap-x-10 gap-y-5 items-end">
             <div class="min-w-0">
-                <h1 class="hed hed-page">{{ $title }}</h1>
-                @if (($subject?->description ?? '') !== '')
+                <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+                    <h1 class="hed hed-page">{{ $title }}</h1>
+                    @include('theme::partials.story-count', ['count' => $page->total ?? null, 'class' => 'pb-2'])
+                </div>
+                @if (($page->introHtml ?? null) !== null)
+                    {{-- A content type's own opening text, drawn by Teme. --}}
+                    <div class="prose mt-3 max-w-[40rem]">{!! $page->introHtml !!}</div>
+                @elseif (($subject?->description ?? '') !== '')
                     <p class="deck text-[1.125rem] mt-3 max-w-[40rem]">{{ $subject->description }}</p>
                 @endif
                 @if ($children !== [])
@@ -68,7 +72,7 @@
                 @if (($lead->standfirst ?? '') !== '')
                     <p class="deck text-[1.125rem] mt-3.5">{{ $lead->standfirst }}</p>
                 @endif
-                <p class="meta mt-3.5">@include('theme::partials.byline', ['authors' => $lead->authors, 'publishedText' => $lead->publishedText, 'published' => $lead->published])</p>
+                <p class="meta mt-3.5">@include('theme::partials.byline', ['authors' => $lead->authors, 'publishedText' => $lead->publishedText, 'published' => $lead->published, 'readingMinutes' => ($themeSettings['show_reading_time'] ?? true) ? ($lead->readingMinutes ?? null) : null])</p>
             </div>
         </article>
     @endif
@@ -77,12 +81,7 @@
         <section class="pt-12 pb-16" aria-labelledby="listing-title" data-layout>
             <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-ink pt-5">
                 <h2 id="listing-title" class="hed hed-lg">{{ __('All stories in :title', ['title' => $title]) }}</h2>
-                @if ($themeSettings['show_layout_toggle'] ?? true)
-                    <div class="seg hidden sm:inline-flex" role="group" aria-label="{{ __('Layout') }}" data-needs-js>
-                        <button type="button" aria-pressed="true" data-view="grid" aria-label="{{ __('Grid layout') }}">@include('theme::icons.squares-four', ['class' => 'text-base'])</button>
-                        <button type="button" aria-pressed="false" data-view="list" aria-label="{{ __('List layout') }}">@include('theme::icons.rows', ['class' => 'text-base'])</button>
-                    </div>
-                @endif
+                @include('theme::partials.listing-tools', ['sorts' => $page->sorts ?? null, 'layouts' => true])
             </div>
 
             <div class="listing-feed feed mt-7" data-feed>

@@ -6,7 +6,7 @@
     Takes $page, a ListingView of kind search: ->subject->title, ->search (SearchDetails: query, results, total,
     totalCapped, empty), ->pagination. The results are $page->search->results, not $page->items.
 
-    Teme does not expose section facets or a sort control. An editor can publish recommended stories in the
+    An editor can publish recommended stories in the
     discovery-stories region below the empty states.
 
     @package causerie
@@ -36,8 +36,19 @@
     <header class="pt-8 pb-6 border-b border-ink">
         <h1 class="hed hed-page">{{ $heading }}</h1>
         @include('theme::partials.listing-search-form', ['id' => 'search-term', 'value' => $query])
+        @if (count($search->sections ?? []) > 1)
+            <ul class="flex gap-2 mt-6 overflow-x-auto [scrollbar-width:none] -mx-1 px-1 py-1" aria-label="{{ __('Filter results') }}">
+                <li><a href="{{ $search->allUrl }}" class="chip"@if ($search->section === null) aria-current="true"@endif>{{ __('All') }} <span class="opacity-70 font-medium">{{ $search->allTotal }}</span></a></li>
+                @foreach ($search->sections as $section)
+                    <li><a href="{{ $section->url }}" class="chip"@if ($section->current) aria-current="true"@endif>{{ $section->label }} <span class="opacity-70 font-medium">{{ $section->count }}</span></a></li>
+                @endforeach
+            </ul>
+        @endif
         @if ($countText !== '')
-            <p class="meta mt-5">{{ $countText }}</p>
+            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 mt-5">
+                <p class="meta">{{ $countText }}</p>
+                @include('theme::partials.listing-tools', ['sorts' => $page->sorts ?? null])
+            </div>
         @endif
     </header>
 
@@ -57,7 +68,7 @@
         <section class="pb-16" aria-label="{{ __('Search results') }}">
             <div class="listing-rows">
                 @foreach ($results as $result)
-                    @include('theme::partials.card', ['item' => $result->item, 'level' => 2, 'snippetHtml' => ($result->snippetHtml !== '') ? $result->snippetHtml : null])
+                    @include('theme::partials.card', ['item' => $result->item, 'level' => 2, 'showMinutes' => true, 'snippetHtml' => ($result->snippetHtml !== '') ? $result->snippetHtml : null])
                     @include('theme::partials.between', ['after' => $loop->iteration, 'last' => $loop->last])
                 @endforeach
             </div>

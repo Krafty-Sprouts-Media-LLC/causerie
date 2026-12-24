@@ -32,7 +32,7 @@
     @if ($hasDetails)
         <div class="flex items-center gap-3.5">
             @if ($showAvatar)
-                @include('theme::partials.article-avatar', ['name' => $authors[0]->name, 'class' => 'w-[3.25rem] h-[3.25rem] text-lg'])
+                @include('theme::partials.article-avatar', ['name' => $authors[0]->name, 'picture' => $authors[0]->picture ?? null, 'class' => 'w-[3.25rem] h-[3.25rem] text-lg'])
             @endif
             <div>
                 @if ($showNames)
