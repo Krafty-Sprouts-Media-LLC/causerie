@@ -2,7 +2,7 @@
 
 What changed, for the people who run a site. Versions follow [Semantic Versioning](https://semver.org).
 
-## 0.2.0 - not released
+## 0.2.0 - 24/12/2026
 
 The first version under the name Causerie. The design was the Fable skin of Egberipiribo, at 0.1.5.
 

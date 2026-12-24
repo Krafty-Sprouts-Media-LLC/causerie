@@ -1,6 +1,6 @@
 # Causerie: the plan
 
-**Status: approved by the owner on 24/12/2026 and being built.** Steps 1 to 5 below are done; the release waits for the owner.
+**Status: approved by the owner on 24/12/2026 and being built.** 0.2.0 was released on 24/12/2026.
 
 Causerie is the Fable design as a theme of its own, without skins. It is a new theme in its own folder and repository; Egberipiribo is left as it is.
 
@@ -61,7 +61,7 @@ The older `workshop/Demo/fable` set stays as it was, for reference: it also hold
 3. Top bar, language button and the language fixes. **Done.**
 4. Replace the script library with a small script (24.9 KB to 1.4 KB), and read an article's headings and blocks from Teme. **Done.**
 5. Check on a site with two real languages, English and Spanish, and compare each page with its page in the prototype. **Done.**
-6. The owner's yes, then the 0.2.0 release.
+6. The 0.2.0 release. **Done, 24/12/2026.**
 
 Strata becomes its own theme later, under its own name, from Egberipiribo's `codex/strata` branch.
 

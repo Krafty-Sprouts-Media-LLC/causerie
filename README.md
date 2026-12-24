@@ -4,8 +4,6 @@ A magazine theme for [Teme](https://github.com/temecms/teme), for sites about ev
 
 By [Krafty Sprouts Media](https://kraftysprouts.com). Any Teme site can use it.
 
-> **Not released yet.** [PLAN.md](PLAN.md) says what is done and what is next.
-
 - **A bold colour rail** holds the site's name, search, its sections and its follow icons. Phones get a bar with a menu and a search button.
 - **A top bar on every page** says who publishes the site and opens its sister sites. At the other end it opens the page's other languages, however many there are.
 - **A front page** with a strip of top stories, a cover story, three more beside it, a long read, the newest stories and the most read.

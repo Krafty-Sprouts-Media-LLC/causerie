@@ -31,7 +31,7 @@
 @import './article.css';
 @import './listing.css';
 @import './chrome.css';
-@import 'tailwindcss/utilities.css' layer(teme.theme.utilities);
+@import 'tailwindcss/utilities.css' layer(teme.theme.utilities) source(none);
 
 /* Class names are read from the views and the scripts, and nowhere else. */
 @source '../../views';
