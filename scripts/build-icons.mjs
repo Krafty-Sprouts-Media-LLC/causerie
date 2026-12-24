@@ -18,17 +18,43 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Every icon a view draws, by its Phosphor name. Bold weight throughout. */
 const ICONS = [
-    'magnifying-glass', 'caret-down', 'arrow-right', 'arrow-left', 'arrow-up', 'x', 'list',
-    'check', 'check-circle', 'warning-circle', 'link', 'envelope-simple', 'rows', 'squares-four',
-    'x-logo', 'instagram-logo', 'pinterest-logo', 'facebook-logo', 'rss',
-    'linkedin-logo', 'whatsapp-logo', 'telegram-logo', 'reddit-logo', 'share-network',
+    'magnifying-glass',
+    'caret-down',
+    'arrow-right',
+    'arrow-left',
+    'arrow-up',
+    'x',
+    'list',
+    'check',
+    'check-circle',
+    'warning-circle',
+    'link',
+    'envelope-simple',
+    'rows',
+    'squares-four',
+    'x-logo',
+    'instagram-logo',
+    'pinterest-logo',
+    'facebook-logo',
+    'rss',
+    'linkedin-logo',
+    'whatsapp-logo',
+    'telegram-logo',
+    'reddit-logo',
+    'globe',
 ];
 
 mkdirSync(resolve(root, 'views/icons'), { recursive: true });
 
 for (const name of ICONS) {
-    const svg = readFileSync(resolve(root, 'node_modules/@phosphor-icons/core/assets/bold', `${name}-bold.svg`), 'utf8');
-    const inner = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
+    const svg = readFileSync(
+        resolve(root, 'node_modules/@phosphor-icons/core/assets/bold', `${name}-bold.svg`),
+        'utf8',
+    );
+    const inner = svg
+        .replace(/^[\s\S]*?<svg[^>]*>/, '')
+        .replace(/<\/svg>\s*$/, '')
+        .trim();
     const view = `{{--
     Icon: ${name} (Phosphor, bold, MIT). Takes an optional $class. Decorative: hidden from assistive technology,
     so give the control around it a name of its own.
@@ -36,7 +62,7 @@ for (const name of ICONS) {
     @package causerie
     @since   0.2.0
 --}}
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em" class="icon {{ $class ?? '' }}" aria-hidden="true" focusable="false">${inner}</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em" class="icon${name.startsWith('arrow-') && name !== 'arrow-up' ? ' icon-flip' : ''} {{ $class ?? '' }}" aria-hidden="true" focusable="false">${inner}</svg>
 `;
     writeFileSync(resolve(root, 'views/icons', `${name}.blade.php`), view);
 }

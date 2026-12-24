@@ -1,14 +1,12 @@
 {{--
     One story as a card: a picture, its kicker, headline, standfirst and byline. The headline link stretches over the
-    whole card (the drawing's `.story`). Phones show a compact row; from 640px an image card; in the list layout
+    whole card (`.story`). Phones show a compact row; from 640px an image card; in the list layout
     (`card-row`) a wide row with the standfirst.
 
     Takes $item (a ListingItem) and optionally:
       $level      the headline's heading level, 3 by default
       $context    the image context from the manifest, 'card' by default
       $priority   true for the page's one most important image
-      $rowClass   an Alpine-bound class for the list layout, e.g. ':class="rowClass"' written by the caller as $bind
-      $bind       extra attributes for the <article>, such as ':class="rowClass"'
       $kicker     false to leave the kicker out
       $snippetHtml  a search result's snippet, shown in place of the standfirst
       $featuredPrompt  a decorative action label shown by the Long read region
@@ -22,7 +20,7 @@
     $showKicker = ($kicker ?? true) !== false;
     $hasImage = $item->image !== null;
 @endphp
-<article class="story card"{!! isset($bind) ? ' '.$bind : '' !!}>
+<article class="story card">
     @if ($hasImage)
         <div class="media"><x-teme::image :id="$item->image->id" :context="$context" :priority="$priority ?? false" :decorative="true" /></div>
     @else

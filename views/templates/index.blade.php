@@ -19,6 +19,6 @@
 
         @include('theme::partials.listing-search-form', ['id' => 'index-term', 'class' => 'mt-7'])
 
-        <p class="mt-6"><a href="{{ $site->url }}" class="btn btn-line">@include('theme::icons.arrow-left', ['class' => 'text-base']){{ __('Go to the home page') }}</a></p>
+        <p class="mt-6"><a href="{{ $language->home ?? $site->url }}" class="btn btn-line">@include('theme::icons.arrow-left', ['class' => 'text-base']){{ __('Go to the home page') }}</a></p>
     </section>
 @endsection

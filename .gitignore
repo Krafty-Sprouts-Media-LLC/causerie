@@ -1,6 +1,8 @@
 node_modules/
 public/hot
 vendor/
-.phpunit.cache/
-seed/.state.json
-docs/snapshots/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

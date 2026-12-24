@@ -1,6 +1,6 @@
 {{--
     Who wrote it, when, and for how long to read. Takes $authors, $published and $publishedText, and optionally
-    $readingMinutes and $updatedText. The first author's name is set heavier, as in the drawings; names link to the
+    $readingMinutes and $updatedText. The first author's name is set heavier; names link to the
     author's page when they have one.
 
     @package causerie
@@ -10,7 +10,7 @@
     $authors = $authors ?? [];
 @endphp
 @foreach ($authors as $author)
-    @if ($loop->first)<span class="font-bold text-ink">@if ($author->url !== '')<a href="{{ $author->url }}" rel="author">{{ $author->name }}</a>@else{{ $author->name }}@endif</span>@else{{ $loop->last ? ' '.__('and').' ' : ', ' }}@if ($author->url !== '')<a href="{{ $author->url }}" rel="author">{{ $author->name }}</a>@else{{ $author->name }}@endif @endif
+    @if ($loop->first)<span class="font-bold text-ink">@if ($author->url !== '')<a href="{{ $author->url }}" rel="author"><bdi>{{ $author->name }}</bdi></a>@else<bdi>{{ $author->name }}</bdi>@endif</span>@else{{ $loop->last ? ' '.__('and').' ' : ', ' }}@if ($author->url !== '')<a href="{{ $author->url }}" rel="author"><bdi>{{ $author->name }}</bdi></a>@else<bdi>{{ $author->name }}</bdi>@endif @endif
 @endforeach
 @if ($authors !== []) · @endif<time datetime="{{ $published->format(DATE_ATOM) }}">{{ $publishedText }}</time>
 @if (($readingMinutes ?? null) !== null) · {{ trans_choice(':count min read', $readingMinutes, ['count' => $readingMinutes]) }}@endif

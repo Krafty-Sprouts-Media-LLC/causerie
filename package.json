@@ -2,15 +2,14 @@
     "name": "@krafty-sprouts/causerie",
     "private": true,
     "type": "module",
-    "version": "0.1.5",
-    "description": "Causerie, a multi-skin theme for Teme. Ships the Causerie skin.",
+    "version": "0.2.0",
+    "description": "Causerie, a magazine theme for Teme.",
     "scripts": {
         "build": "vite build",
-        "dev": "vite",
-        "icons": "node scripts/build-icons.mjs"
+        "icons": "node scripts/build-icons.mjs",
+        "format": "node ../../../node_modules/oxfmt/bin/oxfmt -c .oxfmtrc.json assets/css assets/js tests scripts/build-icons.mjs vite.config.js"
     },
     "dependencies": {
-        "@alpinejs/csp": "^3.14.9",
         "@fontsource-variable/bricolage-grotesque": "^5.2.0",
         "@fontsource-variable/literata": "^5.2.0"
     },

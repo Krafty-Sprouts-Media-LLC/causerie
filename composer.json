@@ -1,8 +1,15 @@
 {
     "name": "krafty-sprouts/causerie",
-    "description": "Causerie, a multi-skin theme for Teme by Krafty Sprouts Media. Ships the Causerie skin: a rail, a front page that leads deeper, and stories set for long reading.",
+    "description": "Causerie, a magazine theme for Teme, with a bold colour rail and room for any number of languages",
     "type": "teme-theme",
     "license": "MIT",
-    "version": "0.1.5",
-    "authors": [{ "name": "Krafty Sprouts Media, LLC", "homepage": "https://kraftysprouts.com" }]
+    "authors": [
+        {
+            "name": "Krafty Sprouts Media, LLC",
+            "homepage": "https://kraftysprouts.com"
+        }
+    ],
+    "require": {
+        "php": "^8.4"
+    }
 }

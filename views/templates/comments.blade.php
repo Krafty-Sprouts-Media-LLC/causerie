@@ -5,17 +5,13 @@
 
     Takes $page (CommentsPageView: ->title, ->url, ->kicker, ->comments), $site.
 
-    Settings this template reads (once, below; the default is the drawing's, and the manifest's):
-      comments_page_title  text, "Comments on “:title”"  the page's h1; :title is the story's title
-      show_comments        on/off, on                    the site-wide comments switch: off leaves the page without its thread
-
     @package causerie
     @since   0.2.0
 --}}
 @extends('theme::layouts.base')
 
 @php
-    $commentsPageTitle = $themeSettings['comments_page_title'] ?? __('Comments on “:title”');
+    $commentsPageTitle = __('Comments on “:title”');
     $showComments = (bool) ($themeSettings['show_comments'] ?? true);
 @endphp
 

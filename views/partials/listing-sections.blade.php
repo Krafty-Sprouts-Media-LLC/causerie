@@ -1,5 +1,5 @@
 {{--
-    The site's sections as chips, from the primary menu: where the drawings offer "pick a section" (the search page's
+    The site's sections as chips, from the primary menu: where a page offers "pick a section" (the search page's
     empty states, the not-found page). Draws nothing when the menu has no linked entry. A heading entry or one
     without an address is left out.
 

@@ -33,7 +33,7 @@
     }
     $inTrail = static fn (?string $url): bool => ($path = $sitePath($url)) !== null && in_array($path, $trail, true);
 @endphp
-<a href="{{ $site->url }}" class="rail-link{{ $isFront ? ' on' : '' }}" @if ($isFront) aria-current="page" @endif>
+<a href="{{ $language->home ?? $site->url }}" class="rail-link{{ $isFront ? ' on' : '' }}" @if ($isFront) aria-current="page" @endif>
     {{ __('All stories') }}
 </a>
 @foreach ($sections as $section)
@@ -42,7 +42,7 @@
         $inside = $section['current'] || $inTrail($section['url']) || collect($topics)->contains(fn ($topic) => $topic['current'] || $inTrail($topic['url']));
         $sectionId = 'rail-'.($mobile ? 'm-' : 'd-').$loop->index;
     @endphp
-    <div x-data="railSection" data-open="{{ $inside ? 'true' : 'false' }}">
+    <div>
         <div class="flex items-center gap-1">
             @if ($section['url'] !== null)
                 <a href="{{ $section['url'] }}" class="rail-link flex-1{{ $inside ? ' on' : '' }}" @if ($section['current']) aria-current="page" @endif @if ($section['opensNewTab']) target="_blank" rel="noopener" @endif>{{ $section['label'] }}</a>
@@ -50,13 +50,13 @@
                 <span class="rail-link flex-1{{ $inside ? ' on' : '' }}">{{ $section['label'] }}</span>
             @endif
             @if ($topics !== [])
-                <button type="button" class="rail-caret {{ $mobile ? 'w-11 h-11' : '' }}" @click="toggle" :aria-expanded="open" aria-controls="{{ $sectionId }}" aria-label="{{ __('Topics in :section', ['section' => $section['label']]) }}">
-                    <span class="transition-transform" :class="caretClass">@include('theme::icons.caret-down', ['class' => 'text-sm'])</span>
+                <button type="button" class="rail-caret {{ $mobile ? 'w-11 h-11' : '' }}" data-fold-button data-needs-js aria-expanded="{{ $inside ? 'true' : 'false' }}" aria-controls="{{ $sectionId }}" aria-label="{{ __('Topics in :section', ['section' => $section['label']]) }}">
+                    <span class="rail-turn">@include('theme::icons.caret-down', ['class' => 'text-sm'])</span>
                 </button>
             @endif
         </div>
         @if ($topics !== [])
-            <ul id="{{ $sectionId }}" x-show="open" x-cloak class="rail-sub">
+            <ul id="{{ $sectionId }}" data-fold="{{ $inside ? 'open' : 'shut' }}" class="rail-sub">
                 @foreach ($topics as $topic)
                     <li><a href="{{ $topic['url'] ?? '#' }}" @class(['font-bold text-white' => $topic['current'] || $inTrail($topic['url']), 'py-2' => $mobile]) @if ($topic['current']) aria-current="page" @endif>{{ $topic['label'] }}</a></li>
                 @endforeach

@@ -1,5 +1,5 @@
 {{--
-    The small "Related" card inside the body (the drawing puts it after the body's second paragraph): a thumbnail, the
+    The small "Related" card inside the body (after the body's second block): a thumbnail, the
     word "Related" and the story's title. Takes $entry (one of the article's related: ['item' => ListingItem,
     'reason' => string]). Drawn by article-body when the article's inline-related setting is on.
 

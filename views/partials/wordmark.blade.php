@@ -5,4 +5,4 @@
     @package causerie
     @since   0.2.0
 --}}
-<a href="{{ $site->url }}" class="wordmark {{ $class ?? 'block' }}" aria-label="{{ __(':site home', ['site' => $site->name]) }}">{{ $site->name }}</a>
+<a href="{{ $language->home ?? $site->url }}" class="wordmark {{ $class ?? 'block' }}" aria-label="{{ __(':site home', ['site' => $site->name]) }}">{{ $site->name }}</a>

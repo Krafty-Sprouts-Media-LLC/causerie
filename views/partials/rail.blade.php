@@ -2,19 +2,12 @@
     The rail, on screens from 1024px: the wordmark and tagline, search, the one nav, and the sign-up and social
     links. On an article it also holds the "In this story" list (the page's `toc` section).
 
-    Takes $searchPanel, $searchShortcut and $newsletterBand (bool each; layout.blade.php reads the settings once and
-    passes them in).
-
-    Settings this template reads:
-      search_panel      on/off, on   the search button opens the panel; off: it is a plain link to the search page
-      search_shortcut   on/off, on   the "/" hint on the search button (the key itself is the layout's)
-      show_newsletter, footer_newsletter   on/off, on and on   the "Get our newsletter" button (off removes it)
-      pattern_rail      on/off, on   the icon pattern on the rail (only while the pattern is not "none")
+    Takes $newsletterBand (bool): whether the footer has its newsletter band, for the button that goes to it.
 
     @package causerie
     @since   0.2.0
 --}}
-<aside class="on-rail fixed inset-y-0 left-0 z-40 hidden lg:flex flex-col w-[17rem] bg-rail text-white rail-scroll overflow-y-auto @include('theme::partials.pattern', ['area' => 'rail', 'mode' => 'class'])" aria-label="{{ __('Site') }}">
+<aside class="on-rail fixed inset-y-0 start-0 z-40 hidden lg:flex flex-col w-[17rem] bg-rail text-white rail-scroll overflow-y-auto @include('theme::partials.pattern', ['area' => 'rail', 'mode' => 'class'])" aria-label="{{ __('Site') }}">
     <div class="px-6 pt-7">
         @include('theme::partials.wordmark', ['class' => 'block'])
         @if ($site->tagline !== '')
@@ -23,9 +16,9 @@
     </div>
 
     <div class="px-4 mt-6">
-        <a href="{{ $site->url }}?s=" class="rail-search"@if ($searchPanel) @click.prevent="openSearch"@endif>
+        <a href="{{ $language->home ?? $site->url }}?s=" class="rail-search" data-search-open>
             @include('theme::icons.magnifying-glass', ['class' => 'text-base'])
-            {{ __('Search') }}@if ($searchShortcut)<kbd aria-hidden="true">/</kbd>@endif
+            {{ __('Search') }}<kbd data-needs-js aria-hidden="true">/</kbd>
         </a>
     </div>
 

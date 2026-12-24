@@ -4,9 +4,16 @@
  * Tailwind CSS 4, placed inside core's `teme.theme` cascade layer so it sits
  * after core's `teme.core` and the plugins' `teme.plugins` (and so the tokens
  * core writes, which are unlayered, always win). Its parts are sub-layers in
- * Tailwind's own order: theme variables, the reset, the skin's components, then
- * utilities. Fonts and the skin's styles are imported below; a later update
- * adds another skin as one more import.
+ * Tailwind's own order: theme variables, the reset, the components, then utilities.
+ *
+ * Index
+ *   fonts.css     the two typefaces, self-hosted
+ *   base.css      colours, type, the rail, cards, buttons and fields
+ *   home.css      the front page
+ *   article.css   articles, plain pages and comments
+ *   listing.css   sections, writers and search
+ *   chrome.css    the top bar, the icon pattern, sharing, what opens and
+ *                 closes, and what follows the page language
  *
  * @package   causerie
  * @since     0.2.0

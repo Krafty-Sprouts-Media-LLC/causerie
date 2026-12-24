@@ -1,6 +1,6 @@
 {{--
     A listing's pages, given $pagination (Teme's Pagination): Previous, up to seven page links with gaps, and Next,
-    drawn as the drawing's round page numbers. Nothing when there is one page.
+    drawn as round page numbers. Nothing when there is one page.
 
     @package causerie
     @since   0.2.0
