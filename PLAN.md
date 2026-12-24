@@ -85,5 +85,5 @@ Strata becomes its own theme later, under its own name, from Egberipiribo's `cod
 
 ## Open
 
-- **On a page in a second language, the trail’s first step goes to the default language’s home.** It is a bug in Teme (FINDINGS.md), so it waits for Teme’s fix.
+- **On a page in a second language, the trail’s first step goes to the default language’s home.** It is a bug in Teme, [temecms/teme#1422](https://github.com/temecms/teme/issues/1422), so it waits for Teme’s fix.
 - **Words in Arabic.** Pages turn round for Arabic, but the theme's own words show in English there: neither Teme nor the theme has them in Arabic yet. A native speaker should write or check them.
