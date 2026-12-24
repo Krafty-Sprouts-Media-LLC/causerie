@@ -1,0 +1,1754 @@
+{
+    "$schema": "../../../packages/teme-contracts/schema/teme-theme.schema.json",
+    "manifest": 1,
+    "code": "causerie",
+    "name": "Causerie",
+    "version": "0.1.5",
+    "description": "A multi-skin publishing theme. Ships Causerie: a colour rail with the site's sections, a front page that leads deeper, and stories set for long reading.",
+    "author": "Krafty Sprouts Media, LLC",
+    "author_url": "https://kraftysprouts.com",
+    "homepage": "https://kraftysprouts.com",
+    "license": "MIT",
+    "requires": {
+        "teme": ">=0.8.0-alpha.1 <2.0"
+    },
+    "title_separator": "·",
+    "per_page": 12,
+    "breadcrumbs": true,
+    "layout": {
+        "content": 720,
+        "wide": 1248,
+        "full": null
+    },
+    "images": {
+        "cover": "(min-width: 64rem) 1000px, 100vw",
+        "hero": "(min-width: 64rem) 1000px, 100vw",
+        "content": "(min-width: 48rem) 720px, 100vw",
+        "wide": "(min-width: 64rem) 1000px, 100vw",
+        "card": "(min-width: 80rem) 260px, (min-width: 40rem) 45vw, 116px",
+        "thumb": "(min-width: 64rem) 272px, (min-width: 40rem) 45vw, 116px",
+        "square": "96px",
+        "tile": "(min-width: 64rem) 300px, 100vw",
+        "avatar": "160px"
+    },
+    "fonts": [
+        {
+            "family": "Bricolage Grotesque",
+            "file": "fonts/bricolage-grotesque-latin-wdth-normal.woff2",
+            "weight": "200 800",
+            "style": "normal",
+            "preload": true
+        },
+        {
+            "family": "Bricolage Grotesque",
+            "file": "fonts/bricolage-grotesque-latin-ext-wdth-normal.woff2",
+            "weight": "200 800",
+            "style": "normal"
+        },
+        {
+            "family": "Literata",
+            "file": "fonts/literata-latin-wght-normal.woff2",
+            "weight": "200 900",
+            "style": "normal"
+        },
+        {
+            "family": "Literata",
+            "file": "fonts/literata-latin-ext-wght-normal.woff2",
+            "weight": "200 900",
+            "style": "normal"
+        },
+        {
+            "family": "Literata",
+            "file": "fonts/literata-latin-wght-italic.woff2",
+            "weight": "200 900",
+            "style": "italic"
+        },
+        {
+            "family": "Literata",
+            "file": "fonts/literata-latin-ext-wght-italic.woff2",
+            "weight": "200 900",
+            "style": "italic"
+        }
+    ],
+    "tokens": {
+        "base": "#ffffff",
+        "contrast": "#121317",
+        "accent": "#2135d8",
+        "on-accent": "#ffffff",
+        "muted": "#5d6068",
+        "rule": "#e2e3e8",
+        "font-heading": "\"Bricolage Grotesque\", \"Arial Narrow\", Arial, sans-serif",
+        "font-body": "\"Literata\", Georgia, serif",
+        "font-mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "navigations": {
+        "primary": "Sections (the rail)",
+        "footer": "Footer: company",
+        "network": "Footer: our network",
+        "social": "Social links"
+    },
+    "regions": {
+        "after-content": {
+            "label": "After the article",
+            "cards": [
+                "callout",
+                "button",
+                "site-code",
+                "featured-posts"
+            ],
+            "max": 5
+        },
+        "newsletter": {
+            "label": "Footer: newsletter sign-up",
+            "cards": [
+                "site-code",
+                "button"
+            ],
+            "max": 2
+        },
+        "home-also-today": {
+            "label": "Front page: also today (three stories beside the cover)",
+            "cards": [
+                "featured-posts"
+            ],
+            "max": 1
+        },
+        "home-long-read": {
+            "label": "Front page: the long read (one story in the brand colour)",
+            "cards": [
+                "featured-posts"
+            ],
+            "max": 1
+        },
+        "home-sections": {
+            "label": "Front page: from the sections (up to four featured lists)",
+            "cards": [
+                "featured-posts"
+            ],
+            "max": 4
+        },
+        "home-most-read": {
+            "label": "Front page: most read (a ranked list)",
+            "cards": [
+                "featured-posts"
+            ],
+            "max": 1
+        },
+        "ad-leaderboard": {
+            "label": "Header banner: ad below the top of every page (728 × 90)",
+            "cards": [
+                "site-code"
+            ],
+            "max": 1
+        },
+        "ad-in-feed": {
+            "label": "In-feed banner: ad between rows of stories (970 × 250)",
+            "cards": [
+                "site-code"
+            ],
+            "max": 1
+        },
+        "ad-rectangle": {
+            "label": "Most-read side ad (336 × 280)",
+            "cards": [
+                "site-code"
+            ],
+            "max": 1
+        },
+        "ad-in-article": {
+            "label": "In-article ad, first (300 × 250)",
+            "cards": [
+                "site-code"
+            ],
+            "max": 1
+        },
+        "ad-in-article-2": {
+            "label": "In-article ad, second (300 × 250)",
+            "cards": [
+                "site-code"
+            ],
+            "max": 1
+        },
+        "ad-half-page": {
+            "label": "Article side column ad (300 × 600)",
+            "cards": [
+                "site-code"
+            ],
+            "max": 1
+        },
+        "discovery-stories": {
+            "label": "Recommended stories on search and 404",
+            "cards": [
+                "featured-posts"
+            ],
+            "max": 1
+        }
+    },
+    "assets": {
+        "manifest": "public/build/manifest.json",
+        "entries": [
+            "assets/css/theme.css",
+            "assets/js/theme.js"
+        ]
+    },
+    "composers": [],
+    "speculation": true,
+    "cards": {
+        "replaces": []
+    },
+    "settings": [
+        {
+            "key": "skin",
+            "type": "select",
+            "label": "All skins: which skin draws the site",
+            "description": "Chooses the skin that draws every page. Only Causerie is available in this release, so the setting stays hidden.",
+            "fieldset": "site",
+            "options": {
+                "causerie": "Causerie"
+            },
+            "default": "causerie"
+        },
+        {
+            "key": "show_ads",
+            "type": "boolean",
+            "label": "Ads: show advertisement slots",
+            "description": "Turn off to hide every advertisement slot at once, without emptying the regions an editor filled.",
+            "fieldset": "site",
+            "default": true
+        },
+        {
+            "key": "show_newsletter",
+            "type": "boolean",
+            "label": "Newsletter: show the sign-up band",
+            "description": "Turn off to remove the newsletter band and the buttons that point to it.",
+            "fieldset": "site",
+            "default": true
+        },
+        {
+            "key": "show_updated_date",
+            "type": "boolean",
+            "label": "Article byline: show Updated for edited stories",
+            "description": "Lets a story show an Updated date once it was edited after it was published; turn it off to never show one.",
+            "fieldset": "site",
+            "default": true
+        },
+        {
+            "key": "updated_after_days",
+            "type": "select",
+            "label": "Article byline: days before an edit counts as Updated",
+            "description": "A story shows an Updated date only when it was edited at least this many days after it was published.",
+            "fieldset": "site",
+            "options": {
+                "1": "After 1 day",
+                "7": "After 7 days",
+                "14": "After 14 days",
+                "30": "After 30 days"
+            },
+            "default": "1",
+            "visible_when": {
+                "show_updated_date": true
+            }
+        },
+        {
+            "key": "show_comments",
+            "type": "boolean",
+            "label": "Comments: show comments on stories",
+            "description": "Shows the comments and the comment form under stories; turn it off to hide them everywhere.",
+            "fieldset": "content",
+            "default": true
+        },
+        {
+            "key": "show_reading_time",
+            "type": "boolean",
+            "label": "Article byline: show the reading time",
+            "description": "Shows how many minutes a story takes to read, such as \"5 min read\".",
+            "fieldset": "content",
+            "default": true
+        },
+        {
+            "key": "show_tags",
+            "type": "boolean",
+            "label": "Article: show the tags under the story",
+            "description": "Shows the \"Filed under\" tags below a story.",
+            "fieldset": "content",
+            "default": true
+        },
+        {
+            "key": "show_author_card",
+            "type": "boolean",
+            "label": "Article author card: show the author card",
+            "description": "Shows a box about each author below the story, when they have a bio or a page.",
+            "fieldset": "content",
+            "default": true
+        },
+        {
+            "key": "footer_newsletter",
+            "type": "boolean",
+            "label": "Newsletter: show the band above the footer",
+            "description": "Shows the dark sign-up band above the footer; off also removes the rail and menu buttons that point to it.",
+            "fieldset": "site",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "search_panel",
+            "type": "boolean",
+            "label": "Search: open a panel from the search buttons",
+            "description": "Opens the search panel over the page; off makes the search buttons plain links to the search page.",
+            "fieldset": "site",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "search_shortcut",
+            "type": "boolean",
+            "label": "Search: show the \"/\" key hint and shortcut",
+            "description": "Shows the \"/\" hint on the rail's search button and lets readers press the key to open the search.",
+            "fieldset": "site",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "search_panel": true
+            }
+        },
+        {
+            "key": "show_share",
+            "type": "boolean",
+            "label": "Share: show buttons on articles",
+            "description": "Shows the share buttons on articles, at the byline and after the tags.",
+            "fieldset": "site",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "share_facebook",
+            "type": "boolean",
+            "label": "Share: Facebook",
+            "description": "Shows a button that shares the article on Facebook.",
+            "fieldset": "site",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "share_x",
+            "type": "boolean",
+            "label": "Share: X",
+            "description": "Shows a button that shares the article on X.",
+            "fieldset": "site",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "share_email",
+            "type": "boolean",
+            "label": "Share: email",
+            "description": "Shows a button that opens a new email with the article's link.",
+            "fieldset": "site",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "share_copy",
+            "type": "boolean",
+            "label": "Share: copy link",
+            "description": "Shows a button that copies the article's link.",
+            "fieldset": "site",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "share_pinterest",
+            "type": "boolean",
+            "label": "Share: Pinterest",
+            "description": "Shows a button that shares the article on Pinterest.",
+            "fieldset": "site",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "share_linkedin",
+            "type": "boolean",
+            "label": "Share: LinkedIn",
+            "description": "Shows a button that shares the article on LinkedIn, for a business or news audience.",
+            "fieldset": "site",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "share_whatsapp",
+            "type": "boolean",
+            "label": "Share: WhatsApp",
+            "description": "Shows a button that shares the article on WhatsApp, the main way stories travel on phones in many countries.",
+            "fieldset": "site",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "share_telegram",
+            "type": "boolean",
+            "label": "Share: Telegram",
+            "description": "Shows a button that shares the article on Telegram.",
+            "fieldset": "site",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "share_reddit",
+            "type": "boolean",
+            "label": "Share: Reddit",
+            "description": "Shows a button that shares the article on Reddit.",
+            "fieldset": "site",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "share_native",
+            "type": "boolean",
+            "label": "Share: the phone's own share sheet",
+            "description": "Shows a button that opens the phone's own share sheet, only on devices that offer one.",
+            "fieldset": "site",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "share_placement",
+            "type": "select",
+            "label": "Share: where the buttons sit",
+            "description": "Puts the buttons at the byline, after the tags, in both places or in a floating column beside the article on wide screens.",
+            "fieldset": "site",
+            "options": {
+                "top": "At the byline",
+                "bottom": "After the tags",
+                "both": "At the byline and after the tags",
+                "floating": "Floating column beside the article"
+            },
+            "default": "both",
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "share_style",
+            "type": "select",
+            "label": "Share: button style",
+            "description": "Shows round icon buttons only, or icons with the name of each network.",
+            "fieldset": "site",
+            "options": {
+                "icons": "Icons only",
+                "labels": "Icons with names"
+            },
+            "default": "icons",
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "share_label",
+            "type": "text",
+            "label": "Share: line before the buttons",
+            "description": "The line printed before the row of buttons after the tags; leave it empty for none.",
+            "fieldset": "site",
+            "default": "Share this story",
+            "visible_when": {
+                "skin": "causerie",
+                "show_share": true
+            }
+        },
+        {
+            "key": "pattern",
+            "type": "select",
+            "label": "Pattern: icon set",
+            "description": "Lays a pattern of small icons over the brand-colour areas; None keeps every area solid.",
+            "fieldset": "site",
+            "options": {
+                "none": "None",
+                "sections": "Sections",
+                "pets": "Pets",
+                "home": "Home",
+                "food": "Food"
+            },
+            "default": "none",
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "pattern_strength",
+            "type": "select",
+            "label": "Pattern: how visible the icons are",
+            "description": "Sets how strongly the icons show against the colour behind them.",
+            "fieldset": "site",
+            "options": {
+                "subtle": "Subtle",
+                "medium": "Medium",
+                "bold": "Bold"
+            },
+            "default": "subtle",
+            "visible_when": {
+                "skin": "causerie",
+                "pattern": [
+                    "sections",
+                    "pets",
+                    "home",
+                    "food"
+                ]
+            }
+        },
+        {
+            "key": "pattern_density",
+            "type": "select",
+            "label": "Pattern: how close the icons sit",
+            "description": "Sets how tightly the icons repeat: open, even or tight.",
+            "fieldset": "site",
+            "options": {
+                "sparse": "Open",
+                "regular": "Even",
+                "dense": "Tight"
+            },
+            "default": "regular",
+            "visible_when": {
+                "skin": "causerie",
+                "pattern": [
+                    "sections",
+                    "pets",
+                    "home",
+                    "food"
+                ]
+            }
+        },
+        {
+            "key": "pattern_accent",
+            "type": "color",
+            "label": "Pattern: accent colour",
+            "description": "The colour one icon in seven takes; leave it empty to keep every icon white.",
+            "fieldset": "site",
+            "default": "",
+            "visible_when": {
+                "skin": "causerie",
+                "pattern": [
+                    "sections",
+                    "pets",
+                    "home",
+                    "food"
+                ]
+            }
+        },
+        {
+            "key": "pattern_colour",
+            "type": "select",
+            "label": "Pattern: icon colours",
+            "description": "Chooses white icons with one accent icon in seven, all accent icons, or all white icons. It needs an accent colour.",
+            "fieldset": "site",
+            "options": {
+                "mixed": "White with one accent icon",
+                "accent": "All accent colour",
+                "white": "All white"
+            },
+            "default": "mixed",
+            "visible_when": {
+                "skin": "causerie",
+                "pattern": [
+                    "sections",
+                    "pets",
+                    "home",
+                    "food"
+                ]
+            }
+        },
+        {
+            "key": "pattern_layout",
+            "type": "select",
+            "label": "Pattern: icon layout",
+            "description": "Scatters and turns the icons, lays them in straight rows, or adds dots between the straight rows.",
+            "fieldset": "site",
+            "options": {
+                "scatter": "Scattered",
+                "grid": "Straight rows",
+                "dots": "Straight rows with dots"
+            },
+            "default": "scatter",
+            "visible_when": {
+                "skin": "causerie",
+                "pattern": [
+                    "sections",
+                    "pets",
+                    "home",
+                    "food"
+                ]
+            }
+        },
+        {
+            "key": "pattern_style",
+            "type": "select",
+            "label": "Pattern: icon style",
+            "description": "Draws the icons as outlines or as solid shapes.",
+            "fieldset": "site",
+            "options": {
+                "regular": "Outline",
+                "fill": "Solid"
+            },
+            "default": "regular",
+            "visible_when": {
+                "skin": "causerie",
+                "pattern": [
+                    "sections",
+                    "pets",
+                    "home",
+                    "food"
+                ]
+            }
+        },
+        {
+            "key": "pattern_rail",
+            "type": "boolean",
+            "label": "Pattern: show on the rail",
+            "description": "Shows the pattern on the side rail on wide screens.",
+            "fieldset": "site",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "pattern": [
+                    "sections",
+                    "pets",
+                    "home",
+                    "food"
+                ]
+            }
+        },
+        {
+            "key": "pattern_phone_header",
+            "type": "boolean",
+            "label": "Pattern: show on the phone header",
+            "description": "Shows the pattern on the header of small screens.",
+            "fieldset": "site",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "pattern": [
+                    "sections",
+                    "pets",
+                    "home",
+                    "food"
+                ]
+            }
+        },
+        {
+            "key": "pattern_footer",
+            "type": "boolean",
+            "label": "Pattern: show on the footer",
+            "description": "Shows the pattern on the footer.",
+            "fieldset": "site",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "pattern": [
+                    "sections",
+                    "pets",
+                    "home",
+                    "food"
+                ]
+            }
+        },
+        {
+            "key": "pattern_long_read",
+            "type": "boolean",
+            "label": "Pattern: show on the home long read",
+            "description": "Shows the pattern behind the long read block on the home page.",
+            "fieldset": "site",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "pattern": [
+                    "sections",
+                    "pets",
+                    "home",
+                    "food"
+                ]
+            }
+        },
+        {
+            "key": "pattern_sections",
+            "type": "boolean",
+            "label": "Pattern: show on section headings",
+            "description": "Shows the pattern behind section headings.",
+            "fieldset": "site",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie",
+                "pattern": [
+                    "sections",
+                    "pets",
+                    "home",
+                    "food"
+                ]
+            }
+        },
+        {
+            "key": "pattern_404",
+            "type": "boolean",
+            "label": "Pattern: show behind the 404 number",
+            "description": "Shows the pattern behind the big 404 on the page-not-found screen.",
+            "fieldset": "site",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie",
+                "pattern": [
+                    "sections",
+                    "pets",
+                    "home",
+                    "food"
+                ]
+            }
+        },
+        {
+            "key": "home_title_visible",
+            "type": "boolean",
+            "label": "Home: show the page title",
+            "description": "Show the title at the top of the home page. When off, it is hidden from view but kept for screen readers and search engines.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "show_story_count",
+            "type": "boolean",
+            "label": "Home: show the story count",
+            "description": "Show \"N stories on this page\" beside the home page title.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "home_top_stories",
+            "type": "boolean",
+            "label": "Home: show the top stories strip",
+            "description": "Show the ranked strip of top stories above the home page.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "home_top_stories_rank",
+            "type": "boolean",
+            "label": "Home: top stories strip numbers",
+            "description": "Show the big number before each headline in the top stories strip.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "home_top_stories": true
+            }
+        },
+        {
+            "key": "home_cover",
+            "type": "boolean",
+            "label": "Home: show the cover story",
+            "description": "Show the cover story with its picture and headline card at the top of the home page.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "home_cover_kicker",
+            "type": "boolean",
+            "label": "Home: cover story section name",
+            "description": "Show the section name above the cover story headline.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "home_cover": true
+            }
+        },
+        {
+            "key": "home_cover_standfirst",
+            "type": "boolean",
+            "label": "Home: cover story standfirst",
+            "description": "Show the short summary under the cover story headline.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "home_cover": true
+            }
+        },
+        {
+            "key": "home_cover_byline",
+            "type": "boolean",
+            "label": "Home: cover story byline",
+            "description": "Show the author and date under the cover story.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "home_cover": true
+            }
+        },
+        {
+            "key": "home_also_today",
+            "type": "boolean",
+            "label": "Home: show Also today",
+            "description": "Show the row of small stories under the cover story. When off, the newest stories it would have shown move into the grid.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "home_also_today_kicker",
+            "type": "boolean",
+            "label": "Home: Also today section names",
+            "description": "Show the section name above each small headline in Also today.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "home_also_today": true
+            }
+        },
+        {
+            "key": "home_also_today_thumb",
+            "type": "boolean",
+            "label": "Home: Also today pictures",
+            "description": "Show the small square picture beside each headline in Also today.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "home_also_today": true
+            }
+        },
+        {
+            "key": "home_ad_leaderboard",
+            "type": "boolean",
+            "label": "Home: show the wide ad under Also today",
+            "description": "Show the wide advertisement spot under Also today. It also needs the site-wide ads switch to be on.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_ads": true
+            }
+        },
+        {
+            "key": "home_ad_in_feed",
+            "type": "boolean",
+            "label": "Home: show the ad inside the story grid",
+            "description": "Show the advertisement spot inside the grid of stories. It also needs the site-wide ads switch to be on.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_ads": true
+            }
+        },
+        {
+            "key": "home_ad_rectangle",
+            "type": "boolean",
+            "label": "Home: show the ad beside Most read",
+            "description": "Show the box advertisement spot beside Most read. It also needs the site-wide ads switch to be on.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_ads": true
+            }
+        },
+        {
+            "key": "home_long_read",
+            "type": "boolean",
+            "label": "Home: show the long read block",
+            "description": "Show the coloured long read block of the home page.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "home_grid",
+            "type": "boolean",
+            "label": "Home: show the story grid",
+            "description": "Show the More to explore grid of stories, with its page links.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "show_layout_toggle",
+            "type": "boolean",
+            "label": "Home: story grid layout buttons",
+            "description": "Let readers switch the story grid between a grid and a list.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "home_grid": true
+            }
+        },
+        {
+            "key": "home_sections",
+            "type": "boolean",
+            "label": "Home: show From the sections",
+            "description": "Show the From the sections band of up to four section lists.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "home_most_read",
+            "type": "boolean",
+            "label": "Home: show Most read",
+            "description": "Show the Most read list near the bottom of the home page.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "home_most_read_rank",
+            "type": "boolean",
+            "label": "Home: Most read numbers",
+            "description": "Show the number beside each story in Most read.",
+            "fieldset": "latest",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "home_most_read": true
+            }
+        },
+        {
+            "key": "show_reading_progress",
+            "type": "boolean",
+            "label": "Article: show the reading progress bar",
+            "description": "Shows a thin bar across the top of the page that fills as the reader scrolls down a story.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "article_breadcrumb",
+            "type": "boolean",
+            "label": "Article: show the breadcrumb",
+            "description": "Shows the trail of links (Home, section, story) above the headline.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "article_kicker",
+            "type": "boolean",
+            "label": "Article: show the section name above the headline",
+            "description": "Shows the story's section above the headline when the breadcrumb is not shown.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "article_standfirst",
+            "type": "boolean",
+            "label": "Article: show the standfirst under the headline",
+            "description": "Shows the short summary (excerpt) under the headline when the story has one.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "byline_avatar",
+            "type": "boolean",
+            "label": "Article byline: show the author's initials",
+            "description": "Shows a circle with the lead author's initials beside the byline.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "byline_authors",
+            "type": "boolean",
+            "label": "Article byline: show the author names",
+            "description": "Shows \"By\" and the names of the story's authors in the byline.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "byline_date",
+            "type": "boolean",
+            "label": "Article byline: show the publication date",
+            "description": "Shows the date the story was published in the byline.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "article_show_updated",
+            "type": "boolean",
+            "label": "Article byline: show the Updated date",
+            "description": "Shows the date a story was updated, after the publication date, when it was changed after publishing.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "article_hero",
+            "type": "boolean",
+            "label": "Article hero: show the large picture",
+            "description": "Shows the story's featured picture, large, under the byline.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "article_hero_caption",
+            "type": "boolean",
+            "label": "Article hero: show the caption and credit",
+            "description": "Shows the picture's caption and credit under the large picture.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "article_hero": true
+            }
+        },
+        {
+            "key": "article_fields_before",
+            "type": "boolean",
+            "label": "Article: show custom fields before the text",
+            "description": "Shows the custom fields you set to appear before the story's text, such as a \"Reviewed by\" line.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "show_contents",
+            "type": "boolean",
+            "label": "Article: show the In this story list",
+            "description": "Shows a list of the story's headings in the side rail so readers can jump to a part (stories and pages).",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "article_lede",
+            "type": "boolean",
+            "label": "Article: set the first paragraph larger",
+            "description": "Sets the first paragraph of a story in larger type, as an introduction.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "article_inline_related",
+            "type": "boolean",
+            "label": "Article: show a Related card inside the text",
+            "description": "Shows one related story as a small card inside the text, after its second paragraph.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "article_fields_after",
+            "type": "boolean",
+            "label": "Article: show custom fields after the text",
+            "description": "Shows the custom fields you set to appear after the story's text.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "article_after_content",
+            "type": "boolean",
+            "label": "Article: show the area under the text",
+            "description": "Shows the After content area, where you can place a callout, a button or featured posts, under the story.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "article_ad_leaderboard",
+            "type": "boolean",
+            "label": "Article ads: show the top banner",
+            "description": "Shows the wide ad area above the story (the ad-leaderboard region), while ads are on.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_ads": true
+            }
+        },
+        {
+            "key": "article_ad_in_article",
+            "type": "boolean",
+            "label": "Article ads: show the ad inside the text",
+            "description": "Shows the ad area inside the story's text (the ad-in-article region), while ads are on.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_ads": true
+            }
+        },
+        {
+            "key": "article_ad_second",
+            "type": "boolean",
+            "label": "Article ads: show the ad after the text",
+            "description": "Shows the second ad area after the story's text (the ad-in-article-2 region), while ads are on.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_ads": true
+            }
+        },
+        {
+            "key": "article_ad_half_page",
+            "type": "boolean",
+            "label": "Article ads: show the tall ad beside the story",
+            "description": "Shows the tall ad area beside the story on screens 1440 pixels wide and up (the ad-half-page region), while ads are on.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_ads": true
+            }
+        },
+        {
+            "key": "show_read_next",
+            "type": "boolean",
+            "label": "Article read next: show the Read next strip",
+            "description": "Shows one related story as a Read next strip after the text.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "read_next_reason",
+            "type": "boolean",
+            "label": "Article read next: show the reason line",
+            "description": "Adds why the story is suggested to the byline under the Read next headline.",
+            "fieldset": "content",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie",
+                "show_read_next": true
+            }
+        },
+        {
+            "key": "author_card_avatar",
+            "type": "boolean",
+            "label": "Article author card: show the initials",
+            "description": "Shows a circle with the author's initials in the author card.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_author_card": true
+            }
+        },
+        {
+            "key": "author_card_bio",
+            "type": "boolean",
+            "label": "Article author card: show the bio",
+            "description": "Shows the author's bio in the author card.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_author_card": true
+            }
+        },
+        {
+            "key": "author_card_link",
+            "type": "boolean",
+            "label": "Article author card: show the More from link",
+            "description": "Shows the \"More from ...\" link to the author's page in the author card.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_author_card": true
+            }
+        },
+        {
+            "key": "show_related",
+            "type": "boolean",
+            "label": "Article related: show the Keep reading row",
+            "description": "Shows a row of related stories under the article.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "related_more_link",
+            "type": "boolean",
+            "label": "Article related: show the All section link",
+            "description": "Shows the link to the story's whole section at the right of the row's heading.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_related": true
+            }
+        },
+        {
+            "key": "comments_avatar",
+            "type": "boolean",
+            "label": "Comments: show the initials circle",
+            "description": "Shows a circle with the writer's initials beside each comment.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_comments": true
+            }
+        },
+        {
+            "key": "comments_author_badge",
+            "type": "boolean",
+            "label": "Comments: show the Author badge",
+            "description": "Shows an Author badge on a comment written by one of the story's authors.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_comments": true
+            }
+        },
+        {
+            "key": "page_breadcrumb",
+            "type": "boolean",
+            "label": "Page: show the breadcrumb",
+            "description": "Shows the trail of links above a page's title.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "page_standfirst",
+            "type": "boolean",
+            "label": "Page: show the standfirst under the title",
+            "description": "Shows the page's short summary under its title when it has one.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "show_updated",
+            "type": "boolean",
+            "label": "Page: show the Last updated line",
+            "description": "Shows when the page was last updated, under its title.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "page_hero",
+            "type": "boolean",
+            "label": "Page: show the featured picture",
+            "description": "Shows the page's featured picture under its title.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "page_fields",
+            "type": "boolean",
+            "label": "Page: show custom fields",
+            "description": "Shows the custom fields you set to appear on a page.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "page_lede",
+            "type": "boolean",
+            "label": "Page: set the first paragraph larger",
+            "description": "Sets the first paragraph of a page in larger type, as an introduction.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "show_children",
+            "type": "boolean",
+            "label": "Page: show the pages under this one",
+            "description": "Shows a list of the pages that sit under this page.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "show_page_comments",
+            "type": "boolean",
+            "label": "Page: show comments",
+            "description": "Shows comments under a page, when the page has a comment thread.",
+            "fieldset": "content",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "archive_breadcrumb",
+            "type": "boolean",
+            "label": "Archive: show the breadcrumb",
+            "description": "The trail of links above the section name.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "archive_kind_label",
+            "type": "boolean",
+            "label": "Archive: show the kind label",
+            "description": "The small label (Section, Topic, Writer) above the title.",
+            "fieldset": "archive",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "archive_description",
+            "type": "boolean",
+            "label": "Archive: show the description",
+            "description": "The section's description under the title.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "archive_header_image",
+            "type": "boolean",
+            "label": "Archive: show the header picture",
+            "description": "The section's own picture beside the header, when it has one.",
+            "fieldset": "archive",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "archive_topic_chips",
+            "type": "boolean",
+            "label": "Archive: show the topic chips",
+            "description": "The section's topics as chips under the description.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "archive_chip_all",
+            "type": "boolean",
+            "label": "Archive: show the All chip",
+            "description": "The All chip that starts the row of topics.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "archive_topic_chips": true
+            }
+        },
+        {
+            "key": "archive_ads",
+            "type": "boolean",
+            "label": "Archive: show advertisements",
+            "description": "Both advertisement slots on listings; turn off to remove both.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "show_ads": true
+            }
+        },
+        {
+            "key": "archive_ad_leaderboard",
+            "type": "boolean",
+            "label": "Archive: show the leaderboard ad",
+            "description": "The wide advertisement under the header.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "archive_ads": true,
+                "show_ads": true
+            }
+        },
+        {
+            "key": "archive_ad_in_feed",
+            "type": "boolean",
+            "label": "Archive: show the ad at the end of the grid",
+            "description": "The wide advertisement after the last story of the grid.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "archive_ads": true,
+                "show_ads": true
+            }
+        },
+        {
+            "key": "archive_lead_story",
+            "type": "boolean",
+            "label": "Archive: show the lead story",
+            "description": "The first story of page 1 set large above the grid.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "archive_lead_standfirst",
+            "type": "boolean",
+            "label": "Archive: show the lead standfirst",
+            "description": "Show the standfirst under the lead story's headline.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "archive_lead_story": true
+            }
+        },
+        {
+            "key": "archive_lead_byline",
+            "type": "boolean",
+            "label": "Archive: show the lead byline",
+            "description": "Show the byline under the lead story.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie",
+                "archive_lead_story": true
+            }
+        },
+        {
+            "key": "archive_layout_toggle",
+            "type": "boolean",
+            "label": "Archive: show the grid and list buttons",
+            "description": "Lets the reader switch the stories between a grid and a list.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "author_breadcrumb",
+            "type": "boolean",
+            "label": "Author: show the breadcrumb",
+            "description": "The trail of links above the writer's profile.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "author_show_portrait",
+            "type": "boolean",
+            "label": "Author: show the portrait",
+            "description": "The writer's picture, or their initials, beside the name.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "author_kicker",
+            "type": "boolean",
+            "label": "Author: show the Writer label",
+            "description": "The small Writer label above the name.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "author_bio",
+            "type": "boolean",
+            "label": "Author: show the bio",
+            "description": "The writer's bio under the name.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "author_stories",
+            "type": "boolean",
+            "label": "Author: show the writer's stories",
+            "description": "The writer's stories as rows under the profile.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "search_form",
+            "type": "boolean",
+            "label": "Search: show the search field",
+            "description": "The search field under the results heading.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "search_count",
+            "type": "boolean",
+            "label": "Search: show the result count",
+            "description": "The line that says how many results were found.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "search_snippets",
+            "type": "boolean",
+            "label": "Search: show the matched passage",
+            "description": "The passage that matched, with the words marked, under each result.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "search_show_sections",
+            "type": "boolean",
+            "label": "Search: show the section chips",
+            "description": "Section chips on the empty and no-result pages.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "search_ad_leaderboard",
+            "type": "boolean",
+            "label": "Search: show a leaderboard ad",
+            "description": "A wide advertisement under the search header.",
+            "fieldset": "archive",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie",
+                "show_ads": true
+            }
+        },
+        {
+            "key": "search_ad_in_feed",
+            "type": "boolean",
+            "label": "Search: show an ad in the results",
+            "description": "An advertisement at the end of the results list.",
+            "fieldset": "archive",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie",
+                "show_ads": true
+            }
+        },
+        {
+            "key": "404_big_number",
+            "type": "boolean",
+            "label": "Not found: show the big 404",
+            "description": "The large 404 beside the message.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "404_search_form",
+            "type": "boolean",
+            "label": "Not found: show the search field",
+            "description": "A search field on the page-not-found page.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "404_home_button",
+            "type": "boolean",
+            "label": "Not found: show the home button",
+            "description": "The Go to the home page button.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "notfound_show_sections",
+            "type": "boolean",
+            "label": "Not found: show the section chips",
+            "description": "Section chips beside the way home.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "error_big_number",
+            "type": "boolean",
+            "label": "Error page: show the big number",
+            "description": "The large status number (403, 429, 500) beside the message.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "error_home_button",
+            "type": "boolean",
+            "label": "Error page: show the home button",
+            "description": "The Go to the home page button.",
+            "fieldset": "archive",
+            "default": true,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "error_search_form",
+            "type": "boolean",
+            "label": "Error page: show the search field",
+            "description": "A search field on error pages.",
+            "fieldset": "archive",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        },
+        {
+            "key": "error_sections",
+            "type": "boolean",
+            "label": "Error page: show the section chips",
+            "description": "Section chips on error pages.",
+            "fieldset": "archive",
+            "default": false,
+            "visible_when": {
+                "skin": "causerie"
+            }
+        }
+    ]
+}
