@@ -45,6 +45,7 @@ node tests/browser/preview.mjs      # balafama wearing Causerie, read-only, at 1
 node tests/browser/look.mjs         # every kind of page, in three languages, on a phone and a computer
 CAUSERIE_SPANISH=1 node tests/browser/preview.mjs   # the same as a real English and Spanish site, never saved
 node tests/browser/spanish.mjs      # with that one running: every page in both languages
+node tests/browser/screenshots.mjs  # screenshots/ and icon.png, with the first preview running. Made-up stories only
 ```
 
 Run one preview only: several at once make the laptop's database time out. And from `balafama/`: `TEME_THEME_PATHS=workshop/themes/causerie php artisan teme:theme:check causerie`.

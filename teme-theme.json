@@ -3,12 +3,22 @@
     "manifest": 1,
     "code": "causerie",
     "name": "Causerie",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "A magazine theme for everyday life: a bold colour rail with the site’s sections, stories set for long reading, and room for any number of languages.",
     "author": "Krafty Sprouts Media, LLC",
     "author_url": "https://kraftysprouts.com",
     "homepage": "https://github.com/Krafty-Sprouts-Media-LLC/causerie",
     "license": "MIT",
+    "icon": "icon.png",
+    "screenshot": "screenshots/front.png",
+    "screenshots": [
+        { "path": "screenshots/front.png", "caption": "The front page: the colour rail, the top stories and the cover story" },
+        { "path": "screenshots/explore.png", "caption": "The long read, and more stories under it" },
+        { "path": "screenshots/article.png", "caption": "An article, with its headings listed in the rail" },
+        { "path": "screenshots/section.png", "caption": "A section, led by its newest story" },
+        { "path": "screenshots/languages.png", "caption": "The language list, open on a site with twelve languages" },
+        { "path": "screenshots/phone.png", "caption": "The front page on a phone" }
+    ],
     "requires": {
         "teme": ">=1.23.0 <2.0"
     },

@@ -4,7 +4,7 @@
 // The active theme, the menus, the settings and the languages are set in this process's memory, never saved, and the
 // page cache is off. ?lang=fr or ?lang=ar words and turns the page (the stories stay as balafama has them); ?versions=1
 // leaves the page one language, ?versions=12 gives it twelve. ?set=key:value,... tries settings; ?bare leaves the
-// made-up menus and regions out.
+// made-up menus and regions out. ?demo swaps every story for a made-up one, for the pictures in screenshots/.
 //
 // CAUSERIE_SPANISH=1 node tests/browser/preview.mjs gives it two real languages instead: balafama's Spanish stories are
 // marked as Spanish and moved to /es/ inside a database transaction that is always rolled back, and Teme does the rest.
@@ -95,6 +95,13 @@ $app->booted(function ($app) use ($spanish): void {
     if ($sections !== []) {
         $sections[0]['children'] = [$link('First topic', '#one'), $link('Second topic', '#two')];
     }
+    $demo = isset($_GET['demo']);
+    if ($demo) {
+        $sections = array_map(fn (string $name): array => $link($name, '#'.$name), ['House & Home', 'Food', 'Garden', 'Pets', 'Wellbeing', 'Travel', 'Money']);
+        $sections[0]['children'] = [$link('Small spaces', '#small'), $link('Repairs', '#repairs')];
+        // Core gives a template its page after creating it, so a composer, which runs as it is drawn, sees it first.
+        Illuminate\Support\Facades\View::composer('theme::templates.*', fn ($view) => $view->with('page', demo($view->getData()['page'])));
+    }
     $slots = [
         'primary' => ['label' => 'p', 'tree' => $sections],
         'network' => ['label' => 'n', 'tree' => [$link('Krafty Sprouts Media | Our company', 'https://example.com/1'), $link('Homequirer | Home and lifestyle', 'https://example.com/2'), $link('Inquiral | Answers and explainers', 'https://example.com/3'), $link('Bingegy', 'https://example.com/4')]],
@@ -136,7 +143,7 @@ $app->booted(function ($app) use ($spanish): void {
             return $group !== 'languages' ? $this->own->stringList($group, $key) : ($key === 'others' ? $this->others : []);
         }
     });
-    Illuminate\Support\Facades\View::creator('theme::*', function ($view) use ($app, $slots, $names, $lang, $spanish): void {
+    Illuminate\Support\Facades\View::creator('theme::*', function ($view) use ($app, $slots, $names, $lang, $spanish, $demo): void {
         // The page is worded in $lang while the stories stay the ones balafama has. Teme keeps a page's versions once it
         // has found them, so they are found first and these take their place.
         $spanish || (fn () => $this->tag = $lang)->call($app->make(App\Domain\Languages\PageLanguage::class));
@@ -166,6 +173,18 @@ $app->booted(function ($app) use ($spanish): void {
         $box = fn (int $w, int $h): array => $region('<span style="display:grid;place-items:center;width:'.$w.'px;max-width:100%;aspect-ratio:'.$w.'/'.$h.';margin:auto;background:#f2f3f7">'.$w.' × '.$h.'</span>');
         $regions = $app->make(App\Domain\Regions\Regions::class);
         $made = ['ad-leaderboard' => $box(728, 90), 'ad-in-feed' => $box(970, 250), 'ad-rectangle' => $box(336, 280), 'ad-in-article' => $box(300, 250), 'ad-half-page' => $box(300, 600), 'newsletter' => $region('<form><input type="email" aria-label="Email"><button type="submit">Sign up</button></form>')];
+        if ($demo) {
+            static $drawing = false;
+            if (! $drawing) {
+                $drawing = true;
+                $list = fn (string $heading, array $items): array => $region(view('theme::cards.featured-posts', ['heading' => $heading, 'items' => $items, 'images' => true])->render());
+                $stories = demo_stories();
+                $made = ['home-long-read' => $list('The long read', [$stories[7]]), 'home-most-read' => $list('Most read', array_slice($stories, 1, 5))];
+                (fn () => $this->drawn = $made + $this->drawn)->call($regions);
+            }
+
+            return;
+        }
         $card = fn (int $id, ?string $heading, int $count): array => ['type' => 'featured-posts', 'attrs' => ['id' => sprintf('01J%023d', $id), 'heading' => $heading, 'source' => 'latest', 'items' => [], 'type' => 'post', 'termId' => null, 'count' => $count, 'images' => true]];
         foreach (['home-long-read' => [$card(1, 'The long read', 1)], 'home-most-read' => [$card(2, 'Most read', 5)]] as $name => $cards) {
             $key = App\Domain\Regions\RegionDeclarations::slug('causerie', $name).'|'.$app->make(App\Domain\Languages\PageLanguage::class)->stored();
@@ -184,4 +203,44 @@ $app->booted(function ($app) use ($spanish): void {
         ? $draw('protected', new App\Domain\Site\ViewModels\ProtectedView('Notes for subscribers', 'post', '/_try/password', null), 200)
         : $draw('error', new App\Domain\Site\ViewModels\ErrorView(503), 503));
 });
+/** Made-up stories. Their pictures are drawn by screenshots.mjs. */
+function demo_stories(): array
+{
+    static $stories = null;
+    if ($stories !== null) {
+        return $stories;
+    }
+    $v = 'App\\Domain\\Site\\ViewModels\\';
+    $picture = Illuminate\Support\Facades\DB::table('media')->whereIn('mime_type', ['image/jpeg', 'image/png', 'image/webp'])->orderBy('id')->value('id') ?? throw new RuntimeException('The pictures need one image in the media library.');
+    $image = new ($v.'ImageRef')(id: $picture, alt: 'A drawing', decorative: false, caption: 'Sunday supper, with room for one more.', credit: 'Drawing: Causerie');
+
+    return $stories = array_map(fn (array $s) => new ($v.'ListingItem')(title: $s[0], url: '/#story', standfirst: $s[2], kicker: new ($v.'TermLink')($s[1], '/#section', 'category'), authors: [new ($v.'Person')($s[3], '/#writer', 'Writes about kitchens, neighbours and the small habits that hold a week together.')], published: new DateTimeImmutable('2026-12-'.$s[4]), publishedText: 'December '.$s[4].', 2026', image: $image, type: 'post', readingMinutes: $s[5]), [
+        ['The Case for a Very Long Sunday Supper', 'Food', 'One pot, no phones and nowhere to be. How a slow meal became the best part of our week.', 'Nora Vale', 21, 9],
+        ['A Reading Corner in a Room With No Corner to Spare', 'House & Home', 'A chair, a lamp and one square metre are enough.', 'Tobi Marsh', 20, 5],
+        ['What Your Cat Is Really Saying at Five in the Morning', 'Pets', 'It is not always breakfast.', 'Ines Rocha', 19, 6],
+        ['Tomatoes on a Balcony, From Seed to Salad', 'Garden', 'Six pots, a sunny rail and a little patience.', 'Sam Okoye', 18, 7],
+        ['The Slow Train Is the Holiday', 'Travel', 'Leave the timetable loose and look out of the window.', 'Nora Vale', 17, 8],
+        ['How to Sleep When the Neighbours Do Not', 'Wellbeing', 'Four fixes that cost less than new windows.', 'Ada Lind', 16, 4],
+        ['A Money Talk That Does Not End in a Row', 'Money', 'Pick a time, bring tea and start with what went well.', 'Tobi Marsh', 15, 5],
+        ['The Street That Eats Together', 'Food', 'Every August, forty households carry their tables outside. We asked how it started, who brings the chairs and why nobody has ever gone home early.', 'Ines Rocha', 14, 18],
+    ]);
+}
+/** The page with the made-up stories in place of the site's own. */
+function demo(object $page): object
+{
+    $v = 'App\\Domain\\Site\\ViewModels\\';
+    $stories = demo_stories();
+    $with = fn (object $from, array $new): object => new ($from::class)(...[...array_filter(get_object_vars($from), fn (string $k): bool => ! in_array($k, ['siblings', 'previous', 'next', 'blocks'], true), ARRAY_FILTER_USE_KEY), ...$new]);
+    $one = new ($v.'Pagination')(1, 1, null, null, '/');
+    $body = '<p>It began because the oven was already on. There was a pot of beans, a loaf that needed eating and a friend at the door with a bag of oranges. Nobody had planned a supper, and nobody left before ten.</p><p>We have done it nearly every Sunday since. The food is plain. The table is too small. The rule is only that no one is in a hurry.</p><h2 id="one-pot">Start with one pot</h2><p>Choose something that is better for waiting: a stew, a pot of beans, a tray of roots. It should be happy on a low heat while people talk.</p><blockquote><p>The best guest is the one who starts slicing the bread.</p></blockquote><h2 id="ask">Ask for one thing each</h2><p>People like to be useful. Ask one for bread, one for fruit and one for a story.</p><h2 id="end">Let it end by itself</h2><p>Put the kettle on, leave the plates and see who stays.</p>';
+    $headings = [['level' => 2, 'text' => 'Start with one pot', 'id' => 'one-pot'], ['level' => 2, 'text' => 'Ask for one thing each', 'id' => 'ask'], ['level' => 2, 'text' => 'Let it end by itself', 'id' => 'end']];
+    $first = $stories[0];
+
+    return match (true) {
+        $page instanceof App\Domain\Site\ViewModels\LatestView => new ($page::class)($first, [], $with($page->feed, ['items' => array_slice($stories, 1, 6), 'pagination' => $one, 'sorts' => null]), null),
+        $page instanceof App\Domain\Site\ViewModels\ArticleView => $with($page, ['title' => $first->title, 'standfirst' => $first->standfirst, 'kicker' => $first->kicker, 'authors' => $first->authors, 'published' => $first->published, 'publishedText' => $first->publishedText, 'updated' => null, 'updatedText' => null, 'readingMinutes' => 9, 'lead' => $first->image, 'leadIsFeatured' => true, 'bodyHtml' => $body, 'headings' => $headings, 'tags' => [], 'fields' => [], 'fieldViews' => [], 'comments' => null, 'breadcrumbs' => [new ($v.'Crumb')('Home', '/'), new ($v.'Crumb')('Food', '/#section'), new ($v.'Crumb')($first->title, '/#story')], 'related' => []]),
+        $page instanceof App\Domain\Site\ViewModels\ListingView && $page->search === null => $with($page, ['subject' => new ($v.'Subject')('term', 'House & Home', 'Small rooms, old walls and the people who live between them.', url: '/#section', taxonomy: 'category'), 'items' => array_slice($stories, 1, 6), 'pagination' => $one, 'total' => 6, 'sorts' => null, 'breadcrumbs' => null, 'introHtml' => null]),
+        default => $page,
+    };
+}
 $app->handleRequest(Illuminate\Http\Request::capture());

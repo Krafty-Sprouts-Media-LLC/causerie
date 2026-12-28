@@ -2,6 +2,14 @@
 
 What changed, for the people who run a site. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.2.1 - 28/12/2026
+
+Nothing changes on your pages.
+
+- **An icon and pictures,** shown where you choose a theme.
+- **The theme can be uploaded as a ZIP,** because `composer.json` now gives its version.
+- The README says where menus and regions are in Teme 4.
+
 ## 0.2.0 - 24/12/2026
 
 The first version under the name Causerie. The design was the Fable skin of Egberipiribo, at 0.1.5.
