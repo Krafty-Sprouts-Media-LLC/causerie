@@ -85,5 +85,5 @@ Strata becomes its own theme later, under its own name, from Egberipiribo's `cod
 
 ## Open
 
-- **Teme’s directory.** 0.2.1 has the icon, pictures and README it asks for. Releasing it and opening the listing wait for the owner’s yes.
+- **Teme’s directory.** 0.2.1 has the icon, pictures and README it asks for. The owner said yes to the release and the listing on 28/12/2026.
 - **Words in Arabic.** Pages turn round for Arabic, but the theme's own words show in English there: neither Teme nor the theme has them in Arabic yet. A native speaker should write or check them.
