@@ -8,3 +8,36 @@ Gaps in Teme, and things worth knowing.
 - **The trail’s "Home" is in the wrong language (fixed in Teme 3.3.1, [temecms/teme#1422](https://github.com/temecms/teme/issues/1422)).** On /es/ pages the first breadcrumb says "Home" and links to /, not "Inicio" and /es/. `PublicController` sets the page’s language after `PathResolver` has built the page, and `Breadcrumbs::home()` reads it while the page is being built. The BreadcrumbList in the page’s structured data is made from the same steps. The theme draws the trail as Teme gives it.
 - **balafama has a real second language, unmarked.** Its Spanish stories came from a WordPress site with their old /es/ addresses. `CAUSERIE_SPANISH=1 node tests/browser/preview.mjs` marks them inside a transaction that is always rolled back.
 - **Several previews at once** make the laptop's database time out. Run one.
+
+## What Causerie needs from Teme (checked against 4.12.2 on 29/12/2026)
+
+| What is missing | Issue | What Causerie does until then |
+|---|---|---|
+| Which menu item the reader is inside | [#1945](https://github.com/temecms/teme/issues/1945) | Compares addresses with the breadcrumb trail (`nav-sections`) |
+| The publisher's name from Settings | [#1946](https://github.com/temecms/teme/issues/1946) | Has its own Publisher setting |
+| More than three related stories | [#1947](https://github.com/temecms/teme/issues/1947) | Shares three among three places |
+| Searching within a category | [#1948](https://github.com/temecms/teme/issues/1948) | Offers kinds of content |
+| Story counts in a menu | [#1949](https://github.com/temecms/teme/issues/1949) | Leaves them out |
+| Which network a writer's link is | [#1951](https://github.com/temecms/teme/issues/1951) | Guesses from the address (`link-icon`) |
+| Teme's words in Arabic | [#1953](https://github.com/temecms/teme/issues/1953) | Shows English |
+| A preview with made-up content | [#1956](https://github.com/temecms/teme/issues/1956) | `tests/browser/preview.php`, on Teme's own classes |
+| A writer's training, and since when they write | [#1958](https://github.com/temecms/teme/issues/1958) | Leaves them out |
+| Saying which fields a theme has a place for | [#1961](https://github.com/temecms/teme/issues/1961) | Looks for `reviewed_by` and `takeaways` |
+| Settings with words for each language | [#1940](https://github.com/temecms/teme/issues/1940) | Has no text setting but the publisher's name |
+| Languages on search, not-found and writers' pages | [#1941](https://github.com/temecms/teme/issues/1941) | Shows no language button there |
+| The writer's picture on their own page | [#1942](https://github.com/temecms/teme/issues/1942) | Shows initials |
+| An article's text in parts, with ads | [#1943](https://github.com/temecms/teme/issues/1943) | Cuts the text at a block's exact HTML |
+| The writer's role and links under an article | [#1904](https://github.com/temecms/teme/issues/1904) | Leaves them out |
+| A Most read list | [#1759](https://github.com/temecms/teme/issues/1759) | An editor fills a region by hand |
+| Shortest reads first | [#790](https://github.com/temecms/teme/issues/790) | Leaves "Quick reads" out |
+
+## Teme has these now, and Causerie still does its own
+
+- A menu item's `description`, in place of the words after a bar in a sister site's label.
+- `$site->social` with `icon()`, and a menu item's `network`, in place of guessing the follow icons.
+- `$site->feedUrl`, in place of adding `feed/` to the home address.
+- `$site->published`, the number of stories on the whole site.
+- `@regionHasContent`, and the region's name in a card's view, in place of looking for `fp-item` in the HTML.
+- `unicode_range` for a font in the manifest, in place of the theme's own `@font-face` rules.
+
+They need a newer Teme than 1.23, so each needs a fallback, or `requires.teme` goes up.
