@@ -72,7 +72,6 @@ Strata becomes its own theme later, under its own name, from Egberipiribo's `cod
 - **Search chips are kinds of content,** such as Posts and Pages, not sections. Teme counts matches by kind.
 - **"Page not found" shows the latest stories,** or the ones an editor picks. The prototype shows the most read, which Teme does not give that page.
 - **A writer’s "With Causerie since" and "Training"** have no place in a Teme profile. Role, what they cover, links and the count do.
-- **The front page counts the stories on that page,** not on the site.
 - **Search, “page not found” and writers’ pages have no language button.** Teme gives those pages no other versions.
 - **Dates are dates,** not "2 days ago", which a kept page would get wrong.
 

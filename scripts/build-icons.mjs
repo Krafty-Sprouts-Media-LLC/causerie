@@ -41,6 +41,11 @@ const ICONS = [
     'whatsapp-logo',
     'telegram-logo',
     'reddit-logo',
+    'youtube-logo',
+    'tiktok-logo',
+    'github-logo',
+    'threads-logo',
+    'mastodon-logo',
     'globe',
 ];
 

@@ -107,6 +107,9 @@ for (const { name, at, to, open, query = '', size = { width: 1280, height: 960 }
         const own = document.querySelector('.wordmark').textContent.trim();
         const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         while (texts.nextNode()) texts.currentNode.data = texts.currentNode.data.replaceAll(own, 'Causerie');
+        // The made-up site's number of stories, not balafama's.
+        const count = document.querySelector('[data-template=latest] > header p.meta');
+        if (count) count.textContent = '128 stories';
         const missing = [];
         for (const image of document.querySelectorAll('main img')) {
             const title = image.closest('.story, article')?.querySelector('.hed')?.textContent.trim();

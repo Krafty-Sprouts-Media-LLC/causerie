@@ -64,6 +64,8 @@ async function look({ name, at, lang }) {
             .map((el) => el.getAttribute('href') ?? el.getAttribute('action'))
             .filter((to) => to && new URL(to, location.href).pathname === '/'),
         text: document.body.innerText,
+        // Words a plugin adds inside the story are the plugin's to translate, not the theme's.
+        plugins: [...document.querySelectorAll('.prose [data-sharely]')].map((el) => el.innerText).join('\n'),
     }));
     if (seen.over > 0) problems.push(`scrolls sideways by ${seen.over}px`);
     if (seen.h1 !== 1) problems.push(`${seen.h1} h1`);
@@ -71,7 +73,9 @@ async function look({ name, at, lang }) {
     if (lang !== 'en' && seen.homes.length) problems.push(`${seen.homes.length} links to the default home`);
     if ((seen.dir === 'rtl') !== (lang === 'ar')) problems.push(`dir is ${seen.dir}`);
     if (lang === 'fr') {
+        const theirs = new Set(seen.plugins.split('\n').map((line) => line.trim()));
         const lines = new Set(seen.text.split('\n').map((line) => line.trim()));
+        theirs.forEach((line) => lines.delete(line));
         const left = Object.entries(words.fr).filter(
             ([en, fr]) => en !== fr && en.length > 4 && lines.has(en),
         );

@@ -3,8 +3,9 @@
     the page's language, which opens the list of its other versions. Each side is left out when it has nothing to say,
     and the bar with them. Both lists open with no script; theme.js only closes them.
 
-    The publisher's name is a setting and the sites are the Sister sites menu. A link's label may carry a few words
-    after a bar, as in "Inquiral | Answers and explainers". When the first link is the publisher itself, a line sets it
+    The publisher's name is a setting and the sites are the Sister sites menu. The few words under a site are the menu
+    item's description, which Teme has since 3.1. Without one, they may follow a bar in its label, as in "Inquiral |
+    Answers and explainers". When the first link is the publisher itself, a line sets it
     apart. The languages are Teme's $alternates: only those this page can be read in, however many there are.
 
     @package causerie
@@ -14,7 +15,8 @@
     $publisher = trim((string) ($themeSettings['publisher'] ?? ''));
     [$before, $after] = array_pad(explode(':name', __('A :name publication'), 2), 2, '');
     $sites = array_map(function (array $item): array {
-        [$name, $about] = array_pad(array_map('trim', explode('|', $item['label'], 2)), 2, '');
+        $about = trim((string) ($item['description'] ?? ''));
+        [$name, $about] = $about !== '' ? [$item['label'], $about] : array_pad(array_map('trim', explode('|', $item['label'], 2)), 2, '');
 
         return [...$item, 'name' => $name, 'about' => $about];
     }, array_values(array_filter($navigation['network'] ?? [], fn (array $item): bool => ($item['url'] ?? null) !== null)));

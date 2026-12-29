@@ -1,7 +1,7 @@
 {
     "name": "krafty-sprouts/causerie",
     "description": "Causerie, a magazine theme for Teme, with a bold colour rail and room for any number of languages",
-    "version": "0.2.1",
+    "version": "0.3.0",
     "type": "teme-theme",
     "license": "MIT",
     "authors": [

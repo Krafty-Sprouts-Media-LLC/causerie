@@ -24,9 +24,9 @@ In your site's admin, open **Themes › Add theme**, install Causerie, then acti
 
 1. Under **Structure › Navigation**, give its places a menu. Each is optional.
    - **Sections (the rail)**: your sections. A section's own links open under it.
-   - **Sister sites (the top bar)**: the publisher first, then its sites. To add a few words, put them after a bar in the label, as in `Inquiral | Answers and explainers`.
+   - **Sister sites (the top bar)**: the publisher first, then its sites. To add a few words under one, write them as the link's description. Before Teme 3.1, put them after a bar in the label, as in `Inquiral | Answers and explainers`.
    - **Footer**: about, contact, privacy.
-   - **Follow icons**: your social pages. Without a menu it shows your feed.
+   - **Follow icons**: your social pages. Without a menu it shows the social links under **Settings › General** (Teme 3.1 or later), or else your feed.
 2. Under **Settings › Design**, write the publisher's name. It shows as "A … publication".
 3. Under **Structure › Regions**, fill the places you want: the long read, the most read, the newsletter, and the ads.
 

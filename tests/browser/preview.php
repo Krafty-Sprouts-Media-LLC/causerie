@@ -5,6 +5,8 @@
 // page cache is off. ?lang=fr or ?lang=ar words and turns the page (the stories stay as balafama has them); ?versions=1
 // leaves the page one language, ?versions=12 gives it twelve. ?set=key:value,... tries settings; ?bare leaves the
 // made-up menus and regions out. ?demo swaps every story for a made-up one, for the pictures in screenshots/.
+// ?social drops the Follow icons menu and gives the site social links; ?feed drops both; ?old hides from the theme what
+// Teme 1.23 did not have.
 //
 // CAUSERIE_SPANISH=1 node tests/browser/preview.mjs gives it two real languages instead: balafama's Spanish stories are
 // marked as Spanish and moved to /es/ inside a database transaction that is always rolled back, and Teme does the rest.
@@ -88,7 +90,8 @@ $app->booted(function ($app) use ($spanish): void {
             }
         });
     }
-    $link = fn (string $label, string $url, array $children = []): array => ['label' => $label, 'url' => $url, 'current' => false, 'opensNewTab' => false, 'heading' => false, 'network' => null, 'children' => $children];
+    $old = isset($_GET['old']);
+    $link = fn (string $label, string $url, array $children = [], ?string $words = null): array => ['label' => $label, 'url' => $url, 'current' => false, 'opensNewTab' => false, 'heading' => false, 'children' => $children] + ($old ? [] : ['network' => App\Domain\Menus\SocialNetwork::of($url), 'description' => $words]);
     $es = $spanish && preg_match('#^/es(/|$)#', (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)) === 1;
     $terms = Illuminate\Support\Facades\DB::table('terms')->where('taxonomy', 'category')->whereNull('parent_id')->when($spanish, fn ($query) => $es ? $query->where('language', 'es')->where('published_count', '>', 0) : $query->whereNull('language')->whereIn('slug', ['features', 'animals', 'health', 'lifestyle', 'entertainment-en']))->orderBy('id')->limit(7)->get(['name', 'slug']);
     $sections = $terms->map(fn ($term): array => $link($term->name, ($es ? '/es' : '').'/category/'.$term->slug.'/'))->all();
@@ -104,10 +107,68 @@ $app->booted(function ($app) use ($spanish): void {
     }
     $slots = [
         'primary' => ['label' => 'p', 'tree' => $sections],
-        'network' => ['label' => 'n', 'tree' => [$link('Krafty Sprouts Media | Our company', 'https://example.com/1'), $link('Homequirer | Home and lifestyle', 'https://example.com/2'), $link('Inquiral | Answers and explainers', 'https://example.com/3'), $link('Bingegy', 'https://example.com/4')]],
+        'network' => ['label' => 'n', 'tree' => [$link('Krafty Sprouts Media | Our company', 'https://example.com/1'), $link('Homequirer', 'https://example.com/2', [], 'Home and lifestyle'), $link('Inquiral | Answers and explainers', 'https://example.com/3'), $link('Bingegy', 'https://example.com/4')]],
         'footer' => ['label' => 'f', 'tree' => $es ? [$link('Contacto', '/es/contact-2/')] : [$link('About', '/about-2/'), $link('Disclosure', '/disclosure/'), $link('Contact', '/contact/'), $link('Privacy', '/privacy/')]],
-        'social' => ['label' => 's', 'tree' => [$link('Facebook', 'https://facebook.com/example'), $link('X', 'https://x.com/example'), $link('Pinterest', 'https://www.pinterest.com/example/')]],
+        'social' => ['label' => 's', 'tree' => [$link('Facebook', 'https://facebook.com/example'), $link('X', 'https://x.com/example'), $link('Pinterest', 'https://www.pinterest.com/example/'), $link('YouTube', 'https://youtu.be/example')]],
     ];
+    if (isset($_GET['social']) || isset($_GET['feed'])) {
+        unset($slots['social']);
+        $app->when(App\Domain\Site\SocialLinks::class)->needs(Teme\Contracts\Settings\SettingsReader::class)->give(fn () => new class(isset($_GET['social']) ? [['url' => 'https://bsky.app/profile/example.com', 'name' => ''], ['url' => 'https://www.tiktok.com/@example', 'name' => 'Our videos'], ['url' => 'https://example.org/club', 'name' => 'The club']] : []) implements Teme\Contracts\Settings\SettingsReader
+        {
+            public function __construct(private array $links) {}
+
+            public function group(string $group): array
+            {
+                return ['social_links' => $this->links];
+            }
+
+            public function get(string $group, string $key): mixed
+            {
+                return $this->links;
+            }
+
+            public function string(string $group, string $key): string
+            {
+                return '';
+            }
+
+            public function int(string $group, string $key): int
+            {
+                return 0;
+            }
+
+            public function bool(string $group, string $key): bool
+            {
+                return false;
+            }
+
+            public function stringList(string $group, string $key): array
+            {
+                return [];
+            }
+        });
+    }
+    if ($old) {
+        $app->extend(App\Domain\Themes\CoreComposers\SiteComposer::class, fn ($own) => new class($own) implements Teme\Contracts\Themes\ViewComposer
+        {
+            private static ?object $site = null;
+
+            public function __construct(private object $own) {}
+
+            public function views(): array
+            {
+                return $this->own->views();
+            }
+
+            public function with(Teme\Contracts\Themes\ViewContext $context): array
+            {
+                $given = $this->own->with($context);
+                self::$site ??= (object) array_intersect_key(get_object_vars($given['site']), array_flip(['name', 'tagline', 'url', 'locale', 'language', 'year']));
+
+                return ['site' => self::$site] + $given;
+            }
+        });
+    }
     // The site has every language below, for the parts of Teme that ask which languages there are.
     $spanish || $app->when(App\Domain\Languages\SiteLanguages::class)->needs(Teme\Contracts\Settings\SettingsReader::class)->give(fn () => new class($app->make(App\Domain\Settings\SettingsRepository::class), array_slice(array_keys($names), 1)) implements Teme\Contracts\Settings\SettingsReader
     {

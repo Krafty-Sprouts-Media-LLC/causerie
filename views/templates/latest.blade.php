@@ -34,6 +34,8 @@
     $feed = array_values($page->feed->items);
     $firstPage = $lead !== null;
     $storyCount = ($firstPage ? 1 : 0) + count($pinned) + count($feed);
+    // How many the whole site has, which Teme counts since 3.1.
+    $siteCount = $site->published ?? 0;
     $showEditionDate = $isFront && $page->feed->pagination->current === 1;
 
     // The top stories strip: the lead, the pinned stories, then the newest of the feed.
@@ -89,7 +91,7 @@
 @endsection
 
 @section('main')
-    {{-- The edition date, title, and count on this page --}}
+    {{-- The edition date, title, and how many stories there are --}}
     <header class="pt-8 pb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div>
             @if ($showEditionDate)
@@ -98,7 +100,11 @@
             <h1 class="hed hed-page{{ $showEditionDate ? ' mt-1.5' : '' }}">{{ $title }}</h1>
         </div>
         @if ($storyCount > 0)
-            <p class="meta pb-1.5">{{ trans_choice(':count story on this page|:count stories on this page', $storyCount, ['count' => $storyCount]) }}</p>
+            @if ($siteCount > 0)
+                @include('theme::partials.story-count', ['count' => $siteCount, 'class' => 'pb-1.5'])
+            @else
+                <p class="meta pb-1.5">{{ trans_choice(':count story on this page|:count stories on this page', $storyCount, ['count' => $storyCount]) }}</p>
+            @endif
         @endif
     </header>
 

@@ -35,12 +35,15 @@ Gaps in Teme, and things worth knowing.
 | Asking about a region inside a condition | [#1973](https://github.com/temecms/teme/issues/1973) | Looks for `fp-item` in the HTML |
 | Shortest reads first | [#790](https://github.com/temecms/teme/issues/790) | Leaves "Quick reads" out |
 
-## Teme has these now, and Causerie still does its own
+## What Causerie takes from a newer Teme
 
-- A menu item's `description`, in place of the words after a bar in a sister site's label.
-- `$site->social` with `icon()`, and a menu item's `network`, in place of guessing the follow icons.
-- `$site->feedUrl`, in place of adding `feed/` to the home address.
-- `$site->published`, the number of stories on the whole site.
-- The region's name in the Featured posts card's view, in place of a wrapper class for each region.
+Since 0.3.0, each with the old way behind it for Teme 1.23. `tests/browser/versions.mjs` checks both.
 
-They need a newer Teme than 1.23, so each needs a fallback, or `requires.teme` goes up.
+| From Teme | Since | Before that |
+|---|---|---|
+| A menu item's `description` | 3.1 | Words after a bar in the label |
+| `$site->social`, with its icons | 3.1 | The Follow icons menu only |
+| A menu item's `network` | 1.22 | The address says which (`link-icon`) |
+| `$site->published` | 3.1 | The stories on the page |
+| `$region` in the Featured posts card | 1.7 | The button in every list, hidden by CSS |
+| `$site->feedUrl` | 1.22 | `feed/` after the home address |

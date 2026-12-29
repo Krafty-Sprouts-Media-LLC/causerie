@@ -2,6 +2,15 @@
 
 What changed, for the people who run a site. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.3.0 - not released yet
+
+The first three need Teme 3.1 or later. On an older Teme, those parts stay as they were.
+
+- **Follow icons from Settings › General:** with no Follow icons menu, the theme shows the site's social links, and only then the feed.
+- **The words under a sister site** can be the menu link's description. Words after a bar in the label still work.
+- **The front page says how many stories the whole site has,** not how many are on the page.
+- **More networks have their icon:** YouTube, TikTok, GitHub, Threads and Mastodon.
+
 ## 0.2.1 - 28/12/2026
 
 Nothing changes on your pages.
