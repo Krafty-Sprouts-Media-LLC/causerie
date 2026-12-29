@@ -20,7 +20,7 @@ Gaps in Teme, and things worth knowing.
 | Story counts in a menu | [#1949](https://github.com/temecms/teme/issues/1949) | Leaves them out |
 | Which network a writer's link is | [#1951](https://github.com/temecms/teme/issues/1951) | Guesses from the address (`link-icon`) |
 | Teme's words in Arabic | [#1953](https://github.com/temecms/teme/issues/1953) | Shows English |
-| A preview with made-up content | [#1956](https://github.com/temecms/teme/issues/1956) | `tests/browser/preview.php`, on Teme's own classes |
+| A preview that changes nothing | [#1967](https://github.com/temecms/teme/issues/1967) | `tests/browser/preview.php`, on Teme's own classes |
 | A writer's training, and since when they write | [#1958](https://github.com/temecms/teme/issues/1958) | Leaves them out |
 | Saying which fields a theme has a place for | [#1961](https://github.com/temecms/teme/issues/1961) | Looks for `reviewed_by` and `takeaways` |
 | Settings with words for each language | [#1940](https://github.com/temecms/teme/issues/1940) | Has no text setting but the publisher's name |
@@ -29,6 +29,10 @@ Gaps in Teme, and things worth knowing.
 | An article's text in parts, with ads | [#1943](https://github.com/temecms/teme/issues/1943) | Cuts the text at a block's exact HTML |
 | The writer's role and links under an article | [#1904](https://github.com/temecms/teme/issues/1904) | Leaves them out |
 | A Most read list | [#1759](https://github.com/temecms/teme/issues/1759) | An editor fills a region by hand |
+| A font's width range in the manifest | [#1960](https://github.com/temecms/teme/issues/1960) | Writes its own `@font-face` rules |
+| Several writers' names joined as the language does | [#1968](https://github.com/temecms/teme/issues/1968) | Joins them the English way (`byline`) |
+| Numbers written as the language does | [#1972](https://github.com/temecms/teme/issues/1972) | Calls Laravel's `Number` |
+| Asking about a region inside a condition | [#1973](https://github.com/temecms/teme/issues/1973) | Looks for `fp-item` in the HTML |
 | Shortest reads first | [#790](https://github.com/temecms/teme/issues/790) | Leaves "Quick reads" out |
 
 ## Teme has these now, and Causerie still does its own
@@ -37,7 +41,6 @@ Gaps in Teme, and things worth knowing.
 - `$site->social` with `icon()`, and a menu item's `network`, in place of guessing the follow icons.
 - `$site->feedUrl`, in place of adding `feed/` to the home address.
 - `$site->published`, the number of stories on the whole site.
-- `@regionHasContent`, and the region's name in a card's view, in place of looking for `fp-item` in the HTML.
-- `unicode_range` for a font in the manifest, in place of the theme's own `@font-face` rules.
+- The region's name in the Featured posts card's view, in place of a wrapper class for each region.
 
 They need a newer Teme than 1.23, so each needs a fallback, or `requires.teme` goes up.
