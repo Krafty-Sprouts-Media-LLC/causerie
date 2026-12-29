@@ -62,6 +62,10 @@ for (const [name, at, status, other] of pages) {
                 .filter((el) => !(el.closest('main nav ol') && at(el).pathname === '/'))
                 .map((el) => at(el).pathname + at(el).hash),
             lines: document.body.innerText.split('\n').map((line) => line.trim()),
+            // Words a plugin adds inside the story are the plugin's to translate, not the theme's.
+            plugins: [...document.querySelectorAll('.prose [data-sharely]')].flatMap((el) =>
+                el.innerText.split('\n').map((line) => line.trim()),
+            ),
             dates: [...document.querySelectorAll('main time')]
                 .slice(0, 3)
                 .map((time) => time.textContent.trim()),
@@ -88,7 +92,7 @@ for (const [name, at, status, other] of pages) {
         ];
         if (strays.length) problems.push(`leaves Spanish: ${strays.slice(0, 5).join(' ')}`);
         const left = Object.entries(words).filter(
-            ([en, es]) => en !== es && en.length > 3 && seen.lines.includes(en),
+            ([en, es]) => en !== es && en.length > 3 && seen.lines.includes(en) && !seen.plugins.includes(en),
         );
         if (left.length) problems.push(`still English: ${left.map(([en]) => en).join(', ')}`);
         if (

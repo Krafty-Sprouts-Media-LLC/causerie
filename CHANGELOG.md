@@ -2,7 +2,7 @@
 
 What changed, for the people who run a site. Versions follow [Semantic Versioning](https://semver.org).
 
-## 0.3.0 - not released yet
+## 0.3.0 - 30/12/2026
 
 The first three need Teme 3.1 or later. On an older Teme, those parts stay as they were.
 
